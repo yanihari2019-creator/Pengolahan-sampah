@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Lab Kompos</string>
+    <string name="app_header_title">MISI DETEKTIF SAINS: PENGOLAHAN SAMPAH</string>
+    <string name="app_header_subtitle">SMPN 3 Balung • Kelas VII (Fase D) • Kokurikuler STEM</string>
+    <string name="mascot_name">Detektif Bio (Pemandu Lab)</string>
+    <string name="btn_font_decrease">Perkecil ukuran huruf</string>
+    <string name="btn_font_increase">Perbesar ukuran huruf</string>
+    <string name="btn_sound_on">Suara: Nyala</string>
+    <string name="btn_sound_off">Suara: Mati</string>
+    <string name="btn_reset">Mulai Ulang</string>
+    <string name="btn_back">Kembali</string>
+    <string name="btn_download_pdf">Simpan Laporan PDF (LKPD)</string>
+    <string name="btn_share_pdf">Bagikan PDF ke Guru</string>
+</resources>

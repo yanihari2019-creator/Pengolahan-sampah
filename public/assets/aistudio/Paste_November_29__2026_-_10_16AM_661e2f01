@@ -1,0 +1,3805 @@
+Skip to main content
+MPI Lab Maya Pengolahan Sampah
+77,158 tokens
+
+Model 9:52 AM
+ThinkingThoughts
+ 
+ 
+ 
+ 
+ 
+Expand to view model thoughts
+
+### 1. Hasil Langkah 0: Perencanaan Keilmuan & Desain Pembelajaran
+
+#### A. Peta Konsep Inti & Miskonsepsi Umum Siswa (SMP Kelas VII / Fase D)
+* **Peta Konsep Inti:**
+  ```
+  Pengolahan Sampah Berkelanjutan (Konteks Petani & Pedagang)
+   ├── 1. Klasifikasi & Pemilahan (IPA & Informatika)
+   │    ├── Organik Hijau (Kaya Nitrogen/N: sisa sayur pasar, kulit buah)
+   │    ├── Organik Cokelat (Kaya Karbon/C: daun kering, jerami, sekam)
+   │    └── Anorganik / Residu / B3 (plastik, kaca, baterai → dilarang masuk komposter)
+   ├── 2. Proses Pengomposan Aerobik (IPA: Biologi & Kimia Sederhana)
+   │    ├── Mikroorganisme Dekomposer (mesofilik & termofilik) butuh O₂, air, & nutrisi
+   │    ├── Parameter Kritis: Rasio C:N awal (25–30:1), Kelembapan (45–60%), Aerasi (pengadukan)
+   │    └── Fase Suhu: Mesofilik → Termofilik (45–60°C, mematikan patogen) → Pematangan (±28–30°C)
+   ├── 3. Pemodelan Matematis & Analisis Data (Matematika & Informatika)
+   │    ├── Perhitungan perbandingan rasio bahan (C:N), persentase penyusutan massa, & grafik suhu/waktu
+   │    └── Algoritma perawatan komposter (logika percabangan JIKA–MAKA)
+   └── 4. Rekayasa Komposter Sederhana & Komunikasi (STEM & Bahasa Indonesia)
+        ├── Desain wadah berventilasi (ember aerasi / keranjang Takakura / biopori)
+        └── Penyusunan teks prosedur pembuatan & laporan hasil pengamatan ilmiah
+  ```
+* **Miskonsepsi Umum yang Diantisipasi & Diluruskan:**
+  1. *"Membuat kompos cukup dengan menumpuk sisa sayur basah dan menutupnya rapat agar cepat busuk."* → **Faktanya**, penutupan rapat tanpa oksigen memicu pembusukan **anaerob** yang menimbulkan bau menyengat (amonia/$\text{H}_2\text{S}$), belatung, dan gas metana ($\text{CH}_4$).
+  2. *"Semakin banyak sisa sayur basah saja, kompos semakin cepat jadi."* → **Faktanya**, sisa sayur memiliki rasio C:N rendah ($\sim 15:1$) dan kadar air sangat tinggi ($\sim 80\%$), sehingga tetap membutuhkan bahan cokelat (jerami/daun kering) sebagai sumber karbon sekaligus pembentuk rongga udara.
+  3. *"Tumpukan kompos yang terasa panas berarti komposnya rusak atau terbakar."* → **Faktanya**, panas ($45\text{--}60^\circ\text{C}$) pada fase termofilik merupakan tanda aktivitas respirasi mikroba aerob yang sehat sekaligus membantu membunuh bibit penyakit (patogen) dan biji gulma.
+  4. *"Massa kompos menyusut berarti ada materi yang hilang musnah."* → **Faktanya**, sesuai **Hukum Kekekalan Massa**, massa berkurang karena sebagian karbon dan air dilepaskan ke udara sebagai gas $\text{CO}_2$ dan uap air ($\text{H}_2\text{O}$) selama respirasi mikroorganisme.
+  5. *"Semua benda bertuliskan plastik ramah lingkungan atau bungkus makanan bisa langsung diurai di komposter ember."* → **Faktanya**, komposter sederhana hanya efektif mengurai bahan organik hayati alami; plastik dan B3 harus dipilah terpisah.
+
+---
+
+#### B. Model Ilmiah / Matematis Lab Maya
+* **Variabel Kontrol (Dijaga Tetap):**
+  * Total massa awal campuran bahan organik: $M_0 = 10{,}0\text{ kg}$ ($m_H + m_C = 10{,}0\text{ kg}$)
+  * Volume wadah komposter berventilasi: $25\text{ L}$ | Ukuran cacahan bahan: $\pm 2\text{--}4\text{ cm}$
+  * Suhu lingkungan awal: $T_{\text{amb}} = 28{,}0^\circ\text{C}$ | Durasi pengamatan simulasi: $42\text{ hari}$
+* **Karakteristik Bahan Lokal (Acuan Pendekatan SNI 19-7030-2004 & Panduan Kompos Pertanian):**
+  * **Bahan Hijau (Sisa Sayur Pasar, $m_H$):** kadar air $80\%$ (padatan kering $20\%$), kandungan $C = 45\%$ dan $N = 3{,}0\%$ dari padatan kering ($C:N = 15:1 \implies 90\text{ g } C/\text{kg}$ dan $6{,}0\text{ g } N/\text{kg}$ bahan segar).
+  * **Bahan Cokelat (Jerami/Daun Kering, $m_C$):** kadar air $15\%$ (padatan kering $85\%$), kandungan $C = 48\%$ dan $N = 0{,}6\%$ dari padatan kering ($C:N = 80:1 \implies 408\text{ g } C/\text{kg}$ dan $5{,}1\text{ g } N/\text{kg}$ bahan kering).
+* **Rentang Variabel Bebas (Slider):**
+  1. Massa Bahan Cokelat ($m_C$): $0{,}5\text{--}7{,}0\text{ kg}$ (kelipatan $0{,}5\text{ kg}$; otomatis $m_H = 10{,}0 - m_C$).
+  2. Kelembapan Tumpukan Terkendali ($W$): $25\%\text{--}80\%$ (kelipatan $5\%$).
+  3. Frekuensi Pengadukan / Aerasi ($f_A$): $0\text{--}7\text{ kali/minggu}$.
+* **Rumus & Dinamika Simulasi:**
+  1. **Rasio C:N Awal Campuran (Neraca Massa):**
+     $$R_{CN} = \frac{90\,m_H + 408\,m_C}{6{,}0\,m_H + 5{,}1\,m_C}$$
+  2. **Faktor Aktivitas Mikroba Gabungan ($E = f_{CN} \cdot f_W \cdot f_A$):**
+     * $f_{CN} = 1{,}0$ pada $25 \le R_{CN} \le 30$; menurun bertahap jika $R_{CN} < 25$ (risiko bau amonia) atau $R_{CN} > 30$ (kekurangan N memperlambat dekomposisi).
+     * $f_W = 1{,}0$ pada $45\% \le W \le 60\%$; menurun jika $W < 45\%$ (kering) atau $W > 60\%$ (pori tersumbat air, kondisi anaerob).
+     * $f_A = 1{,}0$ pada $2 \le f_A \le 4\text{ kali/minggu}$; $f_A = 0$ menurunkan laju drastis ke $0{,}38$ (anaerob); $f_A > 4$ menjaga oksigen tetap cukup namun melepaskan sebagian panas ke udara.
+  3. **Suhu Puncak ($^\circ\text{C}$) & Kurva Suhu Harian ($t = 0\dots 42\text{ hari}$):**
+     $$T_{\text{puncak}} = 28{,}0 + 30{,}0 \cdot E^{0{,}75} \cdot \bigl(1 - \max(0, f_A - 4)\cdot 0{,}05\bigr)$$
+     Kurva suhu mengikuti profil naik cepat ke fase termofilik lalu melandai menuju suhu lingkungan ($28\text{--}30^\circ\text{C}$) saat matang:
+     $$T(t) = 28{,}0 + (T_{\text{puncak}} - 28{,}0)\left(\frac{t}{t_{\text{peak}}}\right)^{1{,}3} \exp\left(1{,}3\left(1 - \frac{t}{t_{\text{peak}}}\right)\right)$$
+  4. **Perkiraan Lama Pematangan ($D_{\text{matang}}$ dalam hari):**
+     $$D_{\text{matang}} = \min\left(90,\; \text{round}\left(\frac{24}{E^{0{,}65}}\right)\right)$$
+  5. **Massa Akhir pada Hari ke-42 ($M_{42}$ dalam kg, Kekekalan Massa):**
+     Sebanyak $38\%$ padatan kering terurai secara bertahap menjadi $\text{CO}_2$ dan uap air sesuai progres dekomposisi $p_{42} = \min(1,\, 42/D_{\text{matang}})$, lalu digabung dengan kadar air akhir realistis ($w_{\text{akhir}} \approx 40\text{--}43\%$ jika matang aerob).
+* **Asumsi & Keterbatasan Simulasi:**
+  * Kelembapan $W$ diasumsikan dijaga konstan oleh pengelola komposter (dengan penyiraman atau penambahan bahan penyerap).
+  * Ukuran partikel dianggap seragam ($\pm 2\text{--}4\text{ cm}$), tidak ada kontaminasi plastik/logam berat, dan tidak memodelkan perubahan cuaca ekstrem.
+  * Angka keluaran merupakan **data simulasi** model sederhana yang bertujuan menunjukkan pola hubungan antarvariabel bagi siswa SMP, bukan pengganti uji laboratorium SNI.
+
+---
+
+#### C. Jenis Lab Maya yang Dipilih & Alasannya
+* **Jenis Lab Maya:** **Simulasi Sistem Biologi-Lingkungan & Pemodelan Data Interaktif (Canvas 2D Dinamis + Grafik Kurva Waktu-Nyata)**.
+* **Alasan:** Pengomposan nyata membutuhkan waktu $3\text{--}8\text{ minggu}$ sehingga tidak mungkin diamati utuh dalam durasi $4\text{ JP}$. Dengan lab maya berbasis kanvas ini, siswa dapat menguji beragam kombinasi variabel C:N, kelembapan, dan aerasi dalam hitungan detik, melihat animasi perubahan warna/mikroba/fase termofilik, serta mengumpulkan data numerik yang langsung diolah secara matematis.
+
+---
+
+#### D. Rancangan Alur Misi & Keterkaitan dengan Tujuan Pembelajaran
+| Tahap | Nama Misi | Integrasi Mapel | Aktivitas & Isian Siswa | Keterkaitan Tujuan Pembelajaran |
+| :--- | :--- | :--- | :--- | :--- |
+| **0** | Briefing & Identitas | Karakter / P5 | Isi nama, kelas, absen; kenali Detektif Bio & peta misi | Kesiapan belajar kontekstual |
+| **1** | Temukan Masalah | IPA & B. Indonesia | Analisis fenomena limbah sayur pedagang & jerami petani di sekitar SMPN 3 Balung; tulis pertanyaan & hipotesis awal | Mengidentifikasi masalah sampah organik & merumuskan hipotesis |
+| **2** | Pelajari Konsep & Algoritma | IPA & Informatika | Eksplorasi tab konsep, simulasi pemilahan 6 jenis sampah, & menyusun urutan algoritma pengomposan | Mengklasifikasikan bahan kompos & menyusun prosedur logis (TP 1) |
+| **3** | Lab Maya Komposter | IPA & Informatika | Atur 3 variabel bebas, jalankan simulasi 42 hari, rekam min. 3 data ke tabel; identifikasi variabel & catat pengamatan | Menguji pengaruh rasio, air, & aerasi terhadap kompos (TP 2) |
+| **4** | Olah Data & Hitung Rasio | Matematika | Grafik otomatis dari data lab; hitung rasio paling sederhana, % penyusutan, kebutuhan bahan petani-pedagang, & interpretasi | Mengolah data grafik & menghitung rasio campuran kompos (TP 2) |
+| **5** | Rancang Komposter | Rekayasa & B. Indonesia | Konfigurator desain komposter sederhana (wadah, aerasi, starter) dengan sketsa SVG dinamis + alasan, prediksi, & teks prosedur | Merancang komposter sederhana & menyusun teks prosedur (TP 3) |
+| **6** | Simpulkan & Refleksi | IPA & B. Indonesia | Bandingkan hasil dengan hipotesis awal, kaitkan dengan masyarakat Balung, isi refleksi diri | Menyimpulkan berbasis bukti & menumbuhkan sikap peduli lingkungan |
+| **7** | Evaluasi Detektif | Lintas Mapel | 5 soal pilihan ganda bermakna dengan skor otomatis, hint bertingkat, & pembahasan ilmiah | Mengukur ketercapaian seluruh TP lintas mapel |
+| **8** | Rekap, Lencana & PDF | Portofolio | Tampilan poin, level, lencana, sumber rujukan, & unduh laporan `LKPD_Pengolahan_Sampah_[Nama].pdf` | Dokumentasi asesmen autentik siswa |
+
+---
+
+### 2. Kode HTML Lengkap Siap Pakai
+
+Simpan seluruh kode berikut menjadi satu file bernama `MPI_LabMaya_Pengolahan_Sampah_SMPN3Balung.html` dan buka langsung di peramban (Chrome/Edge/Safari HP maupun laptop).
+
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detektif Sains: Lab Maya Pengolahan Sampah — SMPN 3 Balung</title>
+  <!-- Library PDF Ekspor versi tetap dari cdnjs.cloudflare.com -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #ecfdf5;
+      --bg-page-2: #f0f9ff;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-eco: #ecfdf5;
+      --text-main: #0f2922;
+      --text-muted: #335c50;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --accent-cyan: #0891b2;
+      --accent-amber: #b45309;
+      --accent-amber-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --border: #a7f3d0;
+      --border-strong: #6ee7b7;
+      --hud-bg: #052e26;
+      --hud-text: #ecfdf5;
+      --hud-glow: #34d399;
+      --shadow: 0 8px 24px rgba(6, 78, 59, 0.09);
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.14), transparent 38%),
+        linear-gradient(160deg, var(--bg-page) 0%, var(--bg-page-2) 100%);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* Hormati prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .app-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 14px 48px;
+    }
+
+    /* Header HUD Bio-Futuristik */
+    .hud-header {
+      background: linear-gradient(135deg, #042f2e 0%, #064e3b 65%, #0f4c5c 100%);
+      color: var(--hud-text);
+      border-radius: 20px;
+      padding: 14px 18px;
+      box-shadow: 0 10px 28px rgba(4, 47, 46, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: #a7f3d0;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(167, 243, 208, 0.4);
+      border-radius: 10px;
+      padding: 6px 10px;
+      min-height: 38px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .hud-btn:hover, .hud-btn:focus-visible {
+      background: rgba(52, 211, 153, 0.28);
+      outline: 2px solid #6ee7b7;
+      outline-offset: 1px;
+    }
+
+    .hud-btn.danger-outline {
+      border-color: #fca5a5;
+      color: #fecaca;
+    }
+
+    .hud-stats {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(167, 243, 208, 0.22);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+    }
+
+    .stat-pill strong {
+      color: #6ee7b7;
+    }
+
+    .progress-wrap {
+      grid-column: 1 / -1;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #d1fae5;
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #22d3ee);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Stepper / Peta Misi */
+    .stepper-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 2px 10px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+    }
+
+    .step-btn {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .step-btn.unlocked {
+      border-color: #6ee7b7;
+      color: #065f46;
+      background: #ecfdf5;
+    }
+
+    .step-btn.done {
+      border-color: #10b981;
+      background: #d1fae5;
+      color: #064e3b;
+    }
+
+    .step-btn.active {
+      background: linear-gradient(135deg, #059669, #0891b2);
+      color: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+    }
+
+    .step-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .step-btn:focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 2px;
+    }
+
+    /* Kartu Maskot Detektif Bio */
+    .mascot-bar {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: linear-gradient(135deg, #ecfeff 0%, #ecfdf5 100%);
+      border: 2px solid #67e8f9;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .mascot-avatar {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+    }
+
+    .mascot-speech {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #0f2922;
+    }
+
+    .mascot-name {
+      display: inline-block;
+      font-weight: 800;
+      color: #0e7490;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 2px;
+    }
+
+    /* Konten Misi */
+    .mission-card {
+      background: var(--surface);
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .mission-stage {
+      display: none;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .mission-stage.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-badge {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .stage-title {
+      margin: 0 0 8px;
+      font-size: 1.38rem;
+      color: #064e3b;
+      line-height: 1.25;
+    }
+
+    .cross-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tag-chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #bae6fd;
+    }
+
+    /* Kotak Info, Peringatan, Asumsi */
+    .info-box {
+      background: #f0fdf4;
+      border-left: 5px solid #059669;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    .assumption-box {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-left: 6px solid #d97706;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+    }
+
+    .phenomenon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .case-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .case-card h4 {
+      margin: 0 0 6px;
+      color: #0f3f36;
+      font-size: 0.98rem;
+    }
+
+    /* Input Controls */
+    .field-group {
+      margin: 14px 0;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #0f2922;
+      font-size: 0.94rem;
+    }
+
+    .field-help {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .req-star {
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      min-height: 44px;
+      border: 2px solid #94a3b8;
+      border-radius: 11px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: #0f172a;
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #059669;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    /* Radio & Choice Cards */
+    .choice-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .choice-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      min-height: 46px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .choice-option:hover {
+      border-color: #34d399;
+      background: #f0fdf4;
+    }
+
+    .choice-option.selected {
+      border-color: #059669;
+      background: #ecfdf5;
+      font-weight: 600;
+    }
+
+    .choice-option input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: #059669;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      font-size: 0.94rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.14s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #0891b2);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #047857, #0e7490);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-amber {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .btn-amber:hover {
+      background: #b45309;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      min-height: 38px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    .stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 2px dashed #cbd5e1;
+    }
+
+    /* Tabs Misi 2 */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #065f46;
+      color: #ffffff;
+      border-color: #065f46;
+    }
+
+    .tab-panel {
+      display: none;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .glossary-card {
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-radius: 11px;
+      padding: 10px;
+      font-size: 0.86rem;
+    }
+
+    /* Aktivitas Pemilahan Misi 2 */
+    .sort-item-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      transition: border-color 0.2s;
+    }
+
+    .sort-item-card.correct {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+
+    .sort-item-card.wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .sort-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .bin-btn {
+      flex: 1 1 130px;
+      padding: 8px 10px;
+      min-height: 40px;
+      border-radius: 9px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bin-btn.picked {
+      background: #059669;
+      color: #ffffff;
+      border-color: #047857;
+    }
+
+    /* Algoritma Urutan Misi 2 */
+    .algo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .algo-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #0891b2;
+      color: #ffffff;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .algo-arrows {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Lab Maya Misi 3 */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 780px) {
+      .lab-layout {
+        grid-template-columns: 330px 1fr;
+      }
+    }
+
+    .control-panel {
+      background: #f0fdf4;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .slider-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .val-badge {
+      background: #064e3b;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      accent-color: #059669;
+      cursor: pointer;
+    }
+
+    .sim-stage-panel {
+      background: #042f2e;
+      color: #ecfdf5;
+      border-radius: 16px;
+      padding: 12px;
+      border: 2px solid #10b981;
+    }
+
+    .sim-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+
+    .sim-label-badge {
+      background: #0e7490;
+      color: #ffffff;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    canvas.lab-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #022c22;
+      border-radius: 12px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .metric-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .metric-title {
+      font-size: 0.74rem;
+      color: #a7f3d0;
+    }
+
+    .metric-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    /* Tabel Data */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background: #ffffff;
+    }
+
+    th, td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    th {
+      background: #064e3b;
+      color: #ffffff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Feedback & Hint */
+    .feedback-box {
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: #dcfce7;
+      border: 1.5px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.warn {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+    }
+
+    .feedback-box.err {
+      background: #fee2e2;
+      border: 1.5px solid #ef4444;
+      color: #7f1d1d;
+    }
+
+    .hint-area {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .hint-text {
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #0c4a6e;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.85rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .hint-text.show {
+      display: block;
+    }
+
+    /* Badges & Rekap */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .badge-item {
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      background: #f8fafc;
+      opacity: 0.55;
+    }
+
+    .badge-item.earned {
+      opacity: 1;
+      border-color: #10b981;
+      background: linear-gradient(160deg, #ecfdf5, #fefce8);
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.15);
+    }
+
+    .badge-icon {
+      font-size: 1.7rem;
+      display: block;
+    }
+
+    .badge-title {
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    /* Grafik Chart Misi 4 */
+    canvas.chart-canvas {
+      width: 100%;
+      height: auto;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      display: block;
+    }
+
+    /* Modal Konfirmasi Mulai Ulang */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      border: 2px solid #a7f3d0;
+    }
+
+    /* Toast animasi mikro */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #064e3b;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      border: 1px solid #34d399;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Konfeti ringkas */
+    .confetti-burst {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 998;
+      overflow: hidden;
+    }
+
+    .confetti-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      animation: fallDown 1.3s ease-out forwards;
+    }
+
+    @keyframes fallDown {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(85vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Cetak Fallback */
+    @media print {
+      .hud-controls, .stepper-nav, .stage-footer, .no-print {
+        display: none !important;
+      }
+      body { background: #ffffff; }
+      .mission-card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER HUD -->
+    <header class="hud-header" role="banner">
+      <div class="hud-top">
+        <div class="brand-box">
+          <!-- Ikon Sekolah & Eco-Tech Inline SVG -->
+          <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="ecoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#34d399" />
+                <stop offset="100%" stop-color="#22d3ee" />
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="29" fill="#064e3b" stroke="url(#ecoGrad)" stroke-width="3" />
+            <path d="M20 38 C20 22, 36 16, 46 18 C45 34, 34 44, 20 38 Z" fill="url(#ecoGrad)" />
+            <path d="M20 38 L37 25" stroke="#042f2e" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="44" cy="44" r="9" fill="#022c22" stroke="#6ee7b7" stroke-width="2" />
+            <path d="M40 44 L43 47 L49 41" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <div>
+            <h1 class="brand-title">MISI DETEKTIF SAINS: PENGOLAHAN SAMPAH</h1>
+            <p class="brand-sub" id="hdr-school-info">SMPN 3 Balung • Kelas VII (Fase D) • Kokurikuler STEM Lintas Mapel</p>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <button type="button" class="hud-btn" id="btn-font-dec" aria-label="Perkecil ukuran huruf">A-</button>
+          <button type="button" class="hud-btn" id="btn-font-inc" aria-label="Perbesar ukuran huruf">A+</button>
+          <button type="button" class="hud-btn" id="btn-sound" aria-pressed="true">🔊 Suara: Nyala</button>
+          <button type="button" class="hud-btn danger-outline" id="btn-reset-open">↺ Mulai Ulang</button>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">🕵️ Detektif: <strong id="hud-name">Belum diisi</strong></div>
+        <div class="stat-pill">⭐ Poin: <strong id="hud-points">0</strong></div>
+        <div class="stat-pill">🏅 Lencana: <strong id="hud-badges">0 / 8</strong></div>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Progres Misi Petualangan</span>
+            <span id="hud-progress-pct">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hud-progressbar">
+            <div class="progress-fill" id="hud-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PETA MISI / STEPPER -->
+    <nav class="stepper-nav" id="stepper-nav" aria-label="Peta Tahapan Misi"></nav>
+
+    <!-- KARTU MASKOT DETEKTIF BIO -->
+    <aside class="mascot-bar" aria-live="polite">
+      <div class="mascot-avatar">
+        <!-- Maskot Detektif Bio (SVG Inline) -->
+        <svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">
+          <circle cx="40" cy="40" r="37" fill="#064e3b" stroke="#22d3ee" stroke-width="3" />
+          <!-- Topi Detektif -->
+          <path d="M16 28 Q40 16 64 28 L58 32 L22 32 Z" fill="#0d9488" />
+          <ellipse cx="40" cy="31" rx="25" ry="5" fill="#14b8a6" />
+          <!-- Wajah -->
+          <circle cx="40" cy="46" r="17" fill="#ecfdf5" />
+          <!-- Visor Futuristik -->
+          <rect x="24" y="38" width="32" height="11" rx="5" fill="#0f172a" stroke="#22d3ee" stroke-width="1.8" />
+          <circle cx="33" cy="43.5" r="3" fill="#34d399" />
+          <circle cx="47" cy="43.5" r="3" fill="#34d399" />
+          <!-- Senyum & Daun kecil -->
+          <path d="M34 55 Q40 60 46 55" fill="none" stroke="#065f46" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M40 17 C43 10, 52 10, 52 17 C46 21, 41 20, 40 17 Z" fill="#4ade80" />
+        </svg>
+      </div>
+      <div>
+        <span class="mascot-name">Detektif Bio (Pemandu Lab)</span>
+        <p class="mascot-speech" id="mascot-text">Selamat datang, Detektif Muda SMPN 3 Balung! Ayo pecahkan misteri tumpukan sampah organik di lingkungan petani dan pedagang!</p>
+      </div>
+    </aside>
+
+    <!-- KONTAINER UTAMA MISI -->
+    <main class="mission-card" id="mission-main">
+
+      <!-- ===================================================== -->
+      <!-- TAHAP 0: PEMBUKA & IDENTITAS SISWA                    -->
+      <!-- ===================================================== -->
+      <section class="mission-stage active" id="stage-0" aria-labelledby="title-0">
+        <span class="stage-badge">TAHAP 0 • BRIEFING DETEKTIF</span>
+        <h2 class="stage-title" id="title-0">Identitas Detektif & Misi Besar</h2>
+        <div class="cross-tags">
+          <span class="tag-chip">IPA</span>
+          <span class="tag-chip">Matematika</span>
+          <span class="tag-chip">Bahasa Indonesia</span>
+          <span class="tag-chip">Informatika</span>
+          <span class="tag-chip">Durasi: 4 JP (± 40 menit/JP)</span>
+        </div>
+
+        <div class="info-box">
+          <strong>🎯 Tujuan Pembelajaran:</strong>
+          <ol style="margin:6px 0 0 18px; padding:0;">
+            <li>Mengklasifikasikan jenis sampah (hijau, cokelat, anorganik) dan menyusun algoritma pemilahan serta pembuatan kompos (IPA & Informatika).</li>
+            <li>Menganalisis pengaruh rasio bahan C:N, kelembapan, dan pengadukan terhadap suhu, waktu matang, dan massa kompos melalui Lab Maya serta menghitung rasio campurannya (IPA & Matematika).</li>
+            <li>Merancang komposter sederhana yang sesuai bagi masyarakat petani dan pedagang serta menyusun langkah prosedurnya secara runtut (Rekayasa STEM & Bahasa Indonesia).</li>
+          </ol>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="inp-nama">Nama Lengkap Siswa <span class="req-star">*</span></label>
+            <input type="text" id="inp-nama" placeholder="Contoh: Siti Rahmawati" autocomplete="name" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inp-kelas">Kelas (SMPN 3 Balung) <span class="req-star">*</span></label>
+            <select id="inp-kelas">
+              <option value="">-- Pilih Kelas VII --</option>
+              <option value="VII-A">VII-A</option>
+              <option value="VII-B">VII-B</option>
+              <option value="VII-C">VII-C</option>
+              <option value="VII-D">VII-D</option>
+              <option value="VII-E">VII-E</option>
+              <option value="VII-F">VII-F</option>
+              <option value="VII-G">VII-G</option>
+              <option value="VII-H">VII-H</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inp-absen">Nomor Absen <span class="req-star">*</span></label>
+            <input type="number" id="inp-absen" min="1" max="45" placeholder="Contoh: 14" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inp-tanggal">Tanggal Misi (Otomatis)</label>
+            <input type="text" id="inp-tanggal" readonly />
+          </div>
+        </div>
+
+        <div class="feedback-box" id="fb-0"></div>
+        <div class="stage-footer">
+          <span></span>
+          <button type="button" class="btn btn-primary" data-next="0">Mulai Petualangan (Misi 1) →</button>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- TAHAP 1: MISI 1 - TEMUKAN MASALAH                     -->
+      <!-- ===================================================== -->
+      <section class="mission-stage" id="stage-1" aria-labelledby="title-1">
+        <span class="stage-badge">MISI 1 • TEMUKAN MASALAH</span>
+        <h2 class="stage-title" id="title-1">Kasus Pasar & Lahan Pertanian di Sekitar Kita</h2>
+        <div class="cross-tags">
+          <span class="tag-chip">IPA: Pencemaran & Penguraian</span>
+          <span class="tag-chip">B. Indonesia: Kalimat Tanya & Hipotesis</span>
+        </div>
+
+        <div class="phenomenon-grid">
+          <div class="case-card">
+            <h4>🥬 Laporan 1: Sisa Sayur Pedagang</h4>
+            <p style="margin:0; font-size:0.89rem;">Di lapak pedagang sayur pasar sekitar Balung, setiap sore terkumpul sisa sawi, kol, dan kulit buah yang lembap. Jika langsung ditumpuk ke dalam plastik atau tong tertutup rapat, dua hari kemudian muncul <strong>bau busuk menyengat</strong>, cairan lindi, dan belatung.</p>
+          </div>
+          <div class="case-card">
+            <h4>🌾 Laporan 2: Jerami & Daun Kering Petani</h4>
+            <p style="margin:0; font-size:0.89rem;">Sementara itu, di lahan petani setelah panen, banyak <strong>jerami padi dan daun kering</strong> menumpuk. Sebagian warga membakarnya sehingga memicu asap, padahal tanah pertanian sangat membutuhkan pupuk kompos agar tetap gembur.</p>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">1. Menurut hasil investigasi awalmu, mengapa tumpukan sisa sayur pedagang yang ditutup rapat di plastik cepat berbau busuk? <span class="req-star">*</span></label>
+          <div class="choice-list" id="m1-choices">
+            <label class="choice-option">
+              <input type="radio" name="m1_masalah" value="A" />
+              <span>A. Karena kekurangan oksigen dan terlalu basah sehingga terjadi pembusukan anaerob yang menghasilkan gas berbau.</span>
+            </label>
+            <label class="choice-option">
+              <input type="radio" name="m1_masalah" value="B" />
+              <span>B. Karena sayuran tidak terkena sinar matahari langsung untuk berfotosintesis.</span>
+            </label>
+            <label class="choice-option">
+              <input type="radio" name="m1_masalah" value="C" />
+              <span>C. Karena bakteri pengurai tidak bisa hidup di sisa sayuran hijau yang segar.</span>
+            </label>
+          </div>
+          <div class="hint-area">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-m1-check">Periksa Jawaban</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-hint="m1">💡 Petunjuk</button>
+          </div>
+          <div class="hint-text" id="hint-m1"></div>
+          <div class="feedback-box" id="fb-m1-quiz"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-pertanyaan">2. Tuliskan 1 Pertanyaan Penyelidikan Ilmiah (gunakan kata tanya ilmiah: <em>Bagaimana pengaruh...</em> atau <em>Apa yang terjadi jika...</em>) <span class="req-star">*</span></label>
+          <span class="field-help">Contoh: Bagaimana perbandingan sampah sayur dan daun kering memengaruhi lama pembuatan kompos?</span>
+          <textarea id="inp-pertanyaan" placeholder="Tuliskan pertanyaan penyelidikanmu di sini..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-hipotesis">3. Dugaan Awal (Hipotesis): Apa yang akan terjadi jika sisa sayur pedagang dicampur daun kering/jerami petani dengan kelembapan pas dan rutin diaduk? <span class="req-star">*</span></label>
+          <textarea id="inp-hipotesis" placeholder="Tuliskan dugaan awalmu secara jelas..."></textarea>
+        </div>
+
+        <div class="feedback-box" id="fb-1"></div>
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" data-prev="1">← Kembali</button>
+          <button type="button" class="btn btn-primary" data-next="1">Lanjut ke Misi 2 →</button>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- TAHAP 2: MISI 2 - PELAJARI KONSEP & ALGORITMA         -->
+      <!-- ===================================================== -->
+      <section class="mission-stage" id="stage-2" aria-labelledby="title-2">
+        <span class="stage-badge">MISI 2 • PELAJARI KONSEP & ALGORITMA</span>
+        <h2 class="stage-title" id="title-2">Bekal Sains Kompos & Logika Pemilahan</h2>
+        <div class="cross-tags">
+          <span class="tag-chip">IPA: Klasifikasi & Dekomposisi</span>
+          <span class="tag-chip">Informatika: Algoritma & Percabangan</span>
+        </div>
+
+        <!-- Tab Materi Visual Interaktif -->
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="t1">1. Jenis Bahan Kompos</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="t2">2. 4 Syarat Sukses Kompos</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="t3">3. Algoritma JIKA–MAKA</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-t1">
+          <p style="margin-top:0;"><strong>Prinsip Dasar:</strong> Kompos sehat tercipta dari keseimbangan bahan <em>Hijau</em> dan bahan <em>Cokelat</em>, serta bebas dari plastik/logam/B3.</p>
+          <div class="glossary-grid">
+            <div class="glossary-card">
+              <strong>🌿 Bahan Hijau (Sumber Nitrogen / N)</strong><br />
+              Contoh: Sisa sayur pasar, kulit buah, rumput segar. Kaya nitrogen (protein bagi mikroba) dan air (±80%). Rasio C:N rendah (±15:1).
+            </div>
+            <div class="glossary-card">
+              <strong>🍂 Bahan Cokelat (Sumber Karbon / C)</strong><br />
+              Contoh: Daun kering, jerami padi, sekam, kardus tanpa lapisan plastik. Kaya karbon (energi mikroba) dan menciptakan rongga udara. Rasio C:N tinggi (±60–80:1).
+            </div>
+            <div class="glossary-card">
+              <strong>⚠️ Anorganik & B3 (Dilarang Masuk!)</strong><br />
+              Contoh: Botol plastik, kaca, karet, kaleng, baterai. Tidak dapat diuraikan mikroba komposter dan berisiko mencemari tanah pertanian.
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-t2">
+          <p style="margin-top:0;"><strong>Mengapa mikroba dekomposer bisa bekerja cepat tanpa bau?</strong></p>
+          <div class="glossary-grid">
+            <div class="glossary-card">
+              <strong>⚖️ Rasio C:N Awal (25–30 : 1)</strong><br />
+              Rasio massa atom karbon terhadap nitrogen. Terlalu rendah (&lt;20:1) memicu gas amonia berbau; terlalu tinggi (&gt;35:1) membuat proses sangat lambat. <em>(Catatan: karena daun kering sangat ringan dibanding sayur basah, ~2–2,5 kg daun kering berbanding 7,5–8 kg sayur sudah cukup menyeimbangkan C:N!)</em>
+            </div>
+            <div class="glossary-card">
+              <strong>💧 Kelembapan (45%–60%)</strong><br />
+              Seperti spons yang diperas: terasa lembap tetapi tidak meneteskan air. &gt;65% menutup pori udara dan memicu pembusukan <em>anaerob</em> (tanpa oksigen).
+            </div>
+            <div class="glossary-card">
+              <strong>🌬️ Aerasi & Suhu Termofilik</strong><br />
+              Pengadukan 2–3 kali/minggu memasok O₂ bagi mikroba <em>aerob</em>. Respirasi mikroba menaikkan suhu hingga 45–60°C (fase <em>termofilik</em>) yang membunuh bibit penyakit & gulma, lalu turun kembali ke ±28–30°C saat kompos matang (SNI 19-7030-2004).
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-t3">
+          <p style="margin-top:0;"><strong>Informatika dalam Komposter (Logika Kontrol):</strong> Detektif Sains memakai logika percabangan <code>JIKA – MAKA</code> untuk merawat komposter:</p>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>JIKA</strong> kompos terasa becek dan berbau menyengat (amonia), <strong>MAKA</strong> tambahkan bahan cokelat kering (sekam/daun kering) dan aduk untuk menambah oksigen.</li>
+            <li><strong>JIKA</strong> kompos terasa kering seperti debu dan tidak menghangat, <strong>MAKA</strong> semprotkan air secukupnya dan tambahkan sedikit bahan hijau.</li>
+            <li><strong>JIKA</strong> warna berubah cokelat kehitaman, tekstur gembur, suhu turun seperti suhu tanah, dan berbau tanah segar, <strong>MAKA</strong> kompos siap dipanen!</li>
+          </ul>
+        </div>
+
+        <!-- Aktivitas 2A: Pemilahan Sampah -->
+        <div class="field-group" style="margin-top:18px;">
+          <label class="field-label">Aktivitas 2A — Klasifikasi Sampah Lapangan <span class="req-star">*</span></label>
+          <span class="field-help">Pilih kategori yang tepat untuk keenam temuan sampah dari pasar dan lahan tani berikut:</span>
+          <div id="sorting-container"></div>
+          <div class="hint-area">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-check-sort">Periksa Hasil Pemilahan</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-hint="sort">💡 Petunjuk Pemilahan</button>
+          </div>
+          <div class="hint-text" id="hint-sort"></div>
+          <div class="feedback-box" id="fb-sort"></div>
+        </div>
+
+        <!-- Aktivitas 2B: Susun Algoritma -->
+        <div class="field-group" style="margin-top:18px;">
+          <label class="field-label">Aktivitas 2B — Susun Algoritma Pembuatan Kompos Sederhana <span class="req-star">*</span></label>
+          <span class="field-help">Gunakan tombol ▲ / ▼ untuk mengurutkan 5 langkah dari awal hingga panen kompos:</span>
+          <div id="algo-container"></div>
+          <div class="hint-area">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-check-algo">Cek Urutan Algoritma</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-hint="algo">💡 Petunjuk Urutan</button>
+          </div>
+          <div class="hint-text" id="hint-algo"></div>
+          <div class="feedback-box" id="fb-algo"></div>
+        </div>
+
+        <div class="feedback-box" id="fb-2"></div>
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" data-prev="2">← Kembali</button>
+          <button type="button" class="btn btn-primary" data-next="2">Masuk ke Lab Maya (Misi 3) →</button>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- TAHAP 3: MISI 3 - LAB MAYA KOMPOSTER VIRTUAL          -->
+      <!-- ===================================================== -->
+      <section class="mission-stage" id="stage-3" aria-labelledby="title-3">
+        <span class="stage-badge">MISI 3 • LAB MAYA EKSPERIMEN KOMPOSTER</span>
+        <h2 class="stage-title" id="title-3">Simulator Komposter Bio-Tech (42 Hari)</h2>
+        <div class="cross-tags">
+          <span class="tag-chip">IPA: Eksperimen Terkontrol</span>
+          <span class="tag-chip">Informatika: Simulasi Model</span>
+        </div>
+
+        <div class="assumption-box">
+          <strong>⚠️ Asumsi & Keterbatasan Simulasi (Penting Dibaca):</strong>
+          <ul style="margin:4px 0 0 18px; padding:0;">
+            <li><strong>Variabel Kontrol:</strong> Total massa campuran awal dijaga tetap <strong>10,0 kg</strong>, ukuran wadah komposter berventilasi <strong>25 L</strong>, bahan dicacah halus (±2–4 cm), suhu lingkungan <strong>28,0°C</strong>, bebas sampah plastik/logam.</li>
+            <li><strong>Penyederhanaan:</strong> Nilai kelembapan (%) diasumsikan dijaga konstan oleh pengelola sepanjang proses pengomposan.</li>
+            <li><strong>Label Data:</strong> Seluruh angka luaran adalah <strong>DATA SIMULASI</strong> model pembelajaran SMP untuk melihat pola hubungan variabel, bukan pengganti uji laboratorium SNI.</li>
+          </ul>
+        </div>
+
+        <div class="lab-layout">
+          <!-- Panel Kontrol Slider -->
+          <div class="control-panel">
+            <h3 style="margin:0 0 10px; font-size:1rem; color:#064e3b;">🎛️ Kontrol Variabel Bebas</h3>
+
+            <div class="slider-card">
+              <div class="slider-head">
+                <label for="sld-brown">🍂 Bahan Cokelat (Jerami/Daun Kering)</label>
+                <span class="val-badge" id="val-brown">2,5 kg</span>
+              </div>
+              <input type="range" id="sld-brown" min="0.5" max="7.0" step="0.5" value="2.5" />
+              <div style="font-size:0.78rem; color:#335c50; margin-top:4px;">
+                Otomatis 🌿 Bahan Hijau (Sisa Sayur): <strong id="val-green">7,5 kg</strong><br />
+                (Total Tetap = <strong>10,0 kg</strong>)
+              </div>
+            </div>
+
+            <div class="slider-card">
+              <div class="slider-head">
+                <label for="sld-moist">💧 Kelembapan Tumpukan</label>
+                <span class="val-badge" id="val-moist">55 %</span>
+              </div>
+              <input type="range" id="sld-moist" min="25" max="80" step="5" value="55" />
+              <div style="font-size:0.76rem; color:#335c50; margin-top:3px;">Rentang optimal mikroba: 45% – 60%</div>
+            </div>
+
+            <div class="slider-card">
+              <div class="slider-head">
+                <label for="sld-aer">🌬️ Frekuensi Pengadukan (Aerasi)</label>
+                <span class="val-badge" id="val-aer">3 kali/mgg</span>
+              </div>
+              <input type="range" id="sld-aer" min="0" max="7" step="1" value="3" />
+              <div style="font-size:0.76rem; color:#335c50; margin-top:3px;">0 = tidak diaduk; 2–4 = pasokan O₂ seimbang</div>
+            </div>
+
+            <div style="display:grid; gap:8px; margin-top:10px;">
+              <button type="button" class="btn btn-primary" id="btn-run-sim">▶ Jalankan Simulasi (42 Hari)</button>
+              <button type="button" class="btn btn-amber" id="btn-record-trial" disabled>💾 Rekam Data ke Tabel</button>
+            </div>
+            <div style="font-size:0.78rem; color:#065f46; margin-top:8px;">
+              💡 <em>Tips Detektif:</em> Cobalah minimal 3 kondisi berbeda (misal: terlalu sedikit bahan cokelat & basah, terlalu banyak bahan cokelat & kering, serta kondisi seimbang) lalu rekam semuanya!
+            </div>
+          </div>
+
+          <!-- Panel Visualisasi Kanvas -->
+          <div class="sim-stage-panel">
+            <div class="sim-banner">
+              <span class="sim-label-badge">DATA SIMULASI</span>
+              <span id="sim-day-display">Hari ke-0 / 42 • Siap Diuji</span>
+            </div>
+            <canvas id="lab-canvas" class="lab-canvas" width="660" height="330" aria-label="Visualisasi animasi komposter dan grafik suhu harian"></canvas>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-title">Rasio C:N Awal</div>
+                <div class="metric-val" id="out-cn">29,4 : 1</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-title">Suhu Puncak</div>
+                <div class="metric-val" id="out-temp">-- °C</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-title">Waktu Matang</div>
+                <div class="metric-val" id="out-days">-- hari</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-title">Massa Akhir (Hr-42)</div>
+                <div class="metric-val" id="out-mass">-- kg</div>
+              </div>
+            </div>
+            <div id="out-status-bar" style="margin-top:9px; padding:8px 10px; border-radius:10px; background:rgba(255,255,255,0.1); font-size:0.86rem;">
+              Status: Atur slider lalu tekan <strong>Jalankan Simulasi</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Rekaman Data Percobaan -->
+        <div class="field-group" style="margin-top:16px;">
+          <label class="field-label">📋 Tabel Data Hasil Eksperimen Lab Maya — <em>DATA SIMULASI</em> (Minimal 3 Percobaan <span class="req-star">*</span>)</label>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Cokelat (kg)</th>
+                  <th>Hijau (kg)</th>
+                  <th>C:N Awal</th>
+                  <th>Air (%)</th>
+                  <th>Aduk (/mgg)</th>
+                  <th>Suhu Puncak</th>
+                  <th>Waktu Matang</th>
+                  <th>Massa Akhir</th>
+                  <th>Status Kompos</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="lab-table-body">
+                <tr><td colspan="11" style="text-align:center; color:#64748b;">Belum ada data terekam. Jalankan simulasi lalu klik "Rekam Data ke Tabel".</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Isian Variabel Ilmiah -->
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="inp-var-bebas">Variabel Bebas (yang kamu ubah-ubah) <span class="req-star">*</span></label>
+            <select id="inp-var-bebas">
+              <option value="">-- Pilih yang tepat --</option>
+              <option value="Massa bahan cokelat/hijau, kelembapan (%), dan frekuensi pengadukan">Massa bahan cokelat/hijau, kelembapan (%), dan frekuensi pengadukan</option>
+              <option value="Suhu puncak kompos, lama matang, dan massa kompos akhir">Suhu puncak kompos, lama matang, dan massa kompos akhir</option>
+              <option value="Total massa awal 10 kg dan volume wadah komposter 25 L">Total massa awal 10 kg dan volume wadah komposter 25 L</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inp-var-terikat">Variabel Terikat (hasil yang diukur/diamati) <span class="req-star">*</span></label>
+            <select id="inp-var-terikat">
+              <option value="">-- Pilih yang tepat --</option>
+              <option value="Total massa awal 10 kg dan suhu lingkungan 28°C">Total massa awal 10 kg dan suhu lingkungan 28°C</option>
+              <option value="Suhu puncak (°C), waktu pematangan (hari), massa akhir (kg), dan status kompos">Suhu puncak (°C), waktu pematangan (hari), massa akhir (kg), dan status kompos</option>
+              <option value="Frekuensi pengadukan per minggu dan kelembapan tumpukan">Frekuensi pengadukan per minggu dan kelembapan tumpukan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-var-kontrol">Variabel Kontrol (yang dibuat sama di setiap percobaan) <span class="req-star">*</span></label>
+          <input type="text" id="inp-var-kontrol" placeholder="Contoh: Total massa bahan awal (10 kg), ukuran wadah 25 L, ukuran cacahan, suhu ruang 28°C" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-catatan-lab">Catatan Pengamatan Pola Percobaanmu <span class="req-star">*</span></label>
+          <textarea id="inp-catatan-lab" placeholder="Contoh: Saat kelembapan >65% dan tidak pernah diaduk, suhu rendah dan muncul kondisi anaerob berbau. Saat C:N sekitar 26-30:1, kelembapan 50-55%, dan diaduk 2-3x/minggu, suhu naik hingga 58°C dan kompos matang paling cepat!"></textarea>
+        </div>
+
+        <div class="feedback-box" id="fb-3"></div>
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" data-prev="3">← Kembali</button>
+          <button type="button" class="btn btn-primary" data-next="3">Lanjut ke Olah Data (Misi 4) →</button>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- TAHAP 4: MISI 4 - OLAH DATA & MATEMATIKA              -->
+      <!-- ===================================================== -->
+      <section class="mission-stage" id="stage-4" aria-labelledby="title-4">
+        <span class="stage-badge">MISI 4 • OLAH DATA & MATEMATIKA</span>
+        <h2 class="stage-title" id="title-4">Analisis Grafik & Perhitungan Rasio Petani–Pedagang</h2>
+        <div class="cross-tags">
+          <span class="tag-chip">Matematika: Perbandingan/Rasio & Persentase</span>
+          <span class="tag-chip">Matematika: Interpretasi Grafik</span>
+        </div>
+
+        <div class="info-box">
+          <strong>📊 Ringkasan Data Percobaanmu (Data Simulasi):</strong>
+          Grafik di bawah dibuat otomatis dari tabel percobaan Lab Mayamu di Misi 3.
+        </div>
+
+        <canvas id="chart-canvas" class="chart-canvas" width="680" height="340" aria-label="Grafik perbandingan suhu puncak dan waktu pematangan antar percobaan"></canvas>
+
+        <div id="m4-best-summary" class="info-box" style="background:#eff6ff; border-left-color:#0284c7;"></div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="inp-math-rasio">1. Dari percobaan terbaikmu (<span id="lbl-best-trial">Percobaan #1</span>), tuliskan perbandingan paling sederhana <strong>Massa Bahan Cokelat : Massa Bahan Hijau</strong>! <span class="req-star">*</span></label>
+            <span class="field-help">Format contoh: <code>1 : 3</code> atau <code>1 : 4</code></span>
+            <input type="text" id="inp-math-rasio" placeholder="Contoh: 1 : 3" />
+            <div class="hint-area">
+              <button type="button" class="btn btn-secondary btn-sm" data-hint="math1">💡 Petunjuk Rasio</button>
+            </div>
+            <div class="hint-text" id="hint-math1"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inp-math-susut">2. Berapa <strong>persentase penyusutan massa (%)</strong> dari 10,0 kg bahan awal menjadi massa akhir pada percobaan terbaikmu? <span class="req-star">*</span></label>
+            <span class="field-help">Rumus: <code>((10,0 - Massa Akhir) / 10,0) × 100%</code></span>
+            <input type="text" id="inp-math-susut" placeholder="Contoh: 60,6" />
+            <div class="hint-area">
+              <button type="button" class="btn btn-secondary btn-sm" data-hint="math2">💡 Petunjuk Persentase</button>
+            </div>
+            <div class="hint-text" id="hint-math2"></div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-math-petani">3. Tantangan Kontekstual Pedagang & Petani: Seorang pedagang sayur menyumbang <strong>15 kg</strong> sisa sayuran (bahan hijau). Agar sesuai rasio ideal <strong>1 : 3</strong> (1 bagian cokelat : 3 bagian hijau), berapa <strong>kg</strong> jerami/daun kering yang harus disiapkan petani? <span class="req-star">*</span></label>
+          <input type="number" step="0.5" id="inp-math-petani" placeholder="Masukkan angka dalam kg" />
+          <div class="hint-area">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-check-math">Periksa Semua Hitungan</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-hint="math3">💡 Petunjuk Soal Cerita</button>
+          </div>
+          <div class="hint-text" id="hint-math3"></div>
+          <div class="feedback-box" id="fb-math"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-interpretasi">4. Interpretasi Pola Grafik: Jelaskan hubungan antara rasio C:N/kelembapan/aerasi terhadap suhu puncak dan waktu matang pada grafikmu! <span class="req-star">*</span></label>
+          <textarea id="inp-interpretasi" placeholder="Tuliskan pola yang tampak pada grafik percobaanmu..."></textarea>
+        </div>
+
+        <div class="feedback-box" id="fb-4"></div>
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" data-prev="4">← Kembali</button>
+          <button type="button" class="btn btn-primary" data-next="4">Lanjut Rancang Solusi (Misi 5) →</button>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- TAHAP 5: MISI 5 - RANCANG SOLUSI KOMPOSTER            -->
+      <!-- ===================================================== -->
+      <section class="mission-stage" id="stage-5" aria-labelledby="title-5">
+        <span class="stage-badge">MISI 5 • RANCANG SOLUSI (REKAYASA STEM)</span>
+        <h2 class="stage-title" id="title-5">Purwarupa Komposter Sederhana Untuk Masyarakat Balung</h2>
+        <div class="cross-tags">
+          <span class="tag-chip">Rekayasa / Teknologi Tepat Guna</span>
+          <span class="tag-chip">Bahasa Indonesia: Teks Prosedur</span>
+        </div>
+
+        <div class="lab-layout" style="grid-template-columns: 1fr 290px;">
+          <div>
+            <div class="field-group">
+              <label class="field-label" for="inp-desain-nama">1. Nama Komposter Rancanganmu <span class="req-star">*</span></label>
+              <input type="text" id="inp-desain-nama" placeholder="Contoh: Komposter Ember Aerasi Balung Sehat (KEABS)" />
+            </div>
+
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label" for="sel-wadah">2. Pilih Jenis Wadah <span class="req-star">*</span></label>
+                <select id="sel-wadah">
+                  <option value="ember">Ember Cat Bekas 25 L (Tutup & Kran Lindi)</option>
+                  <option value="takakura">Keranjang Berpori Takakura + Kardus Pelapis</option>
+                  <option value="biopori">Lubang Resapan Biopori di Kebun Petani</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sel-aerasi">3. Sistem Sirkulasi Udara (Aerasi) <span class="req-star">*</span></label>
+                <select id="sel-aerasi">
+                  <option value="pipa_tengah">Pipa PVC Berlubang di Tengah + Aduk 2–3x/minggu</option>
+                  <option value="lubang_samping">Lubang Ventilasi Dinding + Aduk Manual</option>
+                  <option value="tertutup_rapat">Ditutup Rapat Tanpa Lubang Udara</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="sel-starter">4. Bioaktivator / Pemercepat Mikroba <span class="req-star">*</span></label>
+              <select id="sel-starter">
+                <option value="kompos_lama">Campuran Kompos Matang / Tanah Subur (Bibit Alami)</option>
+                <option value="air_beras">Air Cucian Beras + Gula Merah (MOL Sederhana)</option>
+                <option value="em4">Larutan Bioaktivator EM4 Sesuai Takaran</option>
+              </select>
+            </div>
+            <div class="feedback-box" id="fb-design-preview"></div>
+          </div>
+
+          <!-- Sketsa Preview SVG Dinamis -->
+          <div style="background:#f0fdf4; border:2px solid #6ee7b7; border-radius:16px; padding:12px; text-align:center;">
+            <strong style="font-size:0.86rem; color:#064e3b;">📐 Sketsa Purwarupa Otomatis</strong>
+            <div id="design-svg-wrap" style="margin-top:8px;"></div>
+            <div id="design-caption" style="font-size:0.78rem; color:#335c50; margin-top:6px;"></div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-desain-alasan">5. Alasan Ilmiah Pemilihan Desain (hubungankan dengan kebutuhan O₂, kelembapan, & bahan lokal petani/pedagang) <span class="req-star">*</span></label>
+          <textarea id="inp-desain-alasan" placeholder="Jelaskan mengapa pilihan wadah dan sistem aerasimu efektif mencegah bau dan mempercepat pengomposan..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-desain-prediksi">6. Prediksi Hasil (Perkiraan hari matang & ciri fisik kompos matang yang siap dipakai petani) <span class="req-star">*</span></label>
+          <textarea id="inp-desain-prediksi" placeholder="Contoh: Diperkirakan matang dalam 24–28 hari, berwarna cokelat kehitaman, gembur, suhu normal, dan berbau tanah..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-desain-prosedur">7. Teks Prosedur Singkat (Tuliskan 3–4 langkah penggunaan komposter memakai kalimat perintah yang jelas!) <span class="req-star">*</span></label>
+          <textarea id="inp-desain-prosedur" placeholder="1. Pilah sisa sayur dari plastik lalu cacah kecil...&#10;2. Campurkan bahan hijau dan daun kering dengan rasio...&#10;3. ..."></textarea>
+        </div>
+
+        <div class="feedback-box" id="fb-5"></div>
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" data-prev="5">← Kembali</button>
+          <button type="button" class="btn btn-primary" data-next="5">Lanjut ke Simpulan (Misi 6) →</button>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- TAHAP 6: MISI 6 - SIMPULKAN & REFLEKSI                -->
+      <!-- ===================================================== -->
+      <section class="mission-stage" id="stage-6" aria-labelledby="title-6">
+        <span class="stage-badge">MISI 6 • SIMPULKAN & REFLEKSI</span>
+        <h2 class="stage-title" id="title-6">Kesimpulan Berbasis Bukti & Aksi Nyata</h2>
+        <div class="cross-tags">
+          <span class="tag-chip">IPA: Kesimpulan Ilmiah</span>
+          <span class="tag-chip">Bahasa Indonesia & P5: Refleksi</span>
+        </div>
+
+        <div class="info-box">
+          <strong>🔎 Ingat kembali Hipotesis Awalmu di Misi 1:</strong>
+          <p id="m6-recap-hypo" style="margin:6px 0 0; font-style:italic; color:#065f46;"></p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-kesimpulan">1. Kesimpulan terhadap Hipotesis: Apakah dugaan awalmu terbukti oleh data Lab Maya? Jelaskan kondisi optimal pembuatan kompos sederhana (rasio C:N, kelembapan, & pengadukan)! <span class="req-star">*</span></label>
+          <textarea id="inp-kesimpulan" placeholder="Tuliskan kesimpulan lengkap berdasarkan data percobaanmu..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-kaitan-lokal">2. Manfaat Bagi Petani & Pedagang di Balung: Bagaimana kolaborasi pedagang sayur dan petani jerami melalui komposter sederhana bisa memberi manfaat ekonomi dan lingkungan? <span class="req-star">*</span></label>
+          <textarea id="inp-kaitan-lokal" placeholder="Contoh: Pedagang tidak lagi membuang sampah berbau, sedangkan petani mendapat pupuk organik hemat biaya tanpa membakar jerami..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">3. Refleksi Diri: Seberapa siap kamu mempraktikkan pembuatan komposter sederhana di rumah atau sekolah? <span class="req-star">*</span></label>
+          <div class="choice-list" id="m6-ref-choices">
+            <label class="choice-option"><input type="radio" name="m6_ref" value="Sangat Siap (Siap langsung mempraktikkan bersama keluarga/kelompok)" /><span>🌟 Sangat Siap — Saya memahami caranya dan siap mempraktikkan di rumah/sekolah.</span></label>
+            <label class="choice-option"><input type="radio" name="m6_ref" value="Cukup Siap (Perlu pendampingan awal guru/orang tua)" /><span>👍 Cukup Siap — Saya paham konsepnya, tinggal berlatih menyiapkan alatnya.</span></label>
+            <label class="choice-option"><input type="radio" name="m6_ref" value="Masih Belajar (Ingin mengulang simulasi agar lebih mahir)" /><span>📘 Masih Belajar — Saya perlu meninjau ulang materi rasio dan kelembapan.</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-refleksi-teks">4. Hal paling menarik atau menantang yang kamu pelajari hari ini: <span class="req-star">*</span></label>
+          <textarea id="inp-refleksi-teks" placeholder="Tuliskan refleksi jujurmu..."></textarea>
+        </div>
+
+        <div class="feedback-box" id="fb-6"></div>
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" data-prev="6">← Kembali</button>
+          <button type="button" class="btn btn-primary" data-next="6">Menuju Uji Evaluasi (Misi 7) →</button>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- TAHAP 7: MISI 7 - EVALUASI AKHIR LINTAS MAPEL         -->
+      <!-- ===================================================== -->
+      <section class="mission-stage" id="stage-7" aria-labelledby="title-7">
+        <span class="stage-badge">MISI 7 • UJI EVALUASI DETEKTIF</span>
+        <h2 class="stage-title" id="title-7">Evaluasi Lintas Mapel (5 Soal Analitis)</h2>
+        <div class="cross-tags">
+          <span class="tag-chip">IPA</span>
+          <span class="tag-chip">Matematika</span>
+          <span class="tag-chip">Informatika</span>
+          <span class="tag-chip">Bahasa Indonesia</span>
+        </div>
+
+        <div id="eval-questions-wrap"></div>
+
+        <div style="margin-top:14px;">
+          <button type="button" class="btn btn-amber" id="btn-submit-eval">✔ Nilai Jawaban Evaluasi</button>
+        </div>
+        <div class="feedback-box" id="fb-eval-summary"></div>
+
+        <div class="feedback-box" id="fb-7"></div>
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" data-prev="7">← Kembali</button>
+          <button type="button" class="btn btn-primary" data-next="7">Lihat Rekap & Unduh PDF (Misi 8) →</button>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- TAHAP 8: REKAP, LENCANA, FAKTA SAINS & UNDUH PDF      -->
+      <!-- ===================================================== -->
+      <section class="mission-stage" id="stage-8" aria-labelledby="title-8">
+        <span class="stage-badge">MISI 8 • SERTIFIKAT & EKSPOR LKPD PDF</span>
+        <h2 class="stage-title" id="title-8">Rekapitulasi Misi Detektif Sains</h2>
+
+        <div class="info-box" id="final-summary-card" style="background:linear-gradient(135deg,#ecfdf5,#ecfeff); border-left:6px solid #059669;">
+          <!-- Diisi otomatis oleh JS -->
+        </div>
+
+        <h3 style="margin:16px 0 6px; font-size:1.05rem; color:#064e3b;">🏅 Koleksi Lencana Detektif (8 Lencana)</h3>
+        <div class="badge-grid" id="badge-grid"></div>
+
+        <div class="field-group" style="margin-top:16px;">
+          <h3 style="margin:0 0 8px; font-size:1.05rem; color:#064e3b;">📄 Status Kelengkapan & Unduh Laporan PDF</h3>
+          <div id="pdf-readiness-box" class="feedback-box show"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+            <button type="button" class="btn btn-primary" id="btn-download-pdf">⬇ Unduh Laporan PDF (LKPD)</button>
+            <button type="button" class="btn btn-secondary" onclick="window.print()">🖨 Cetak Halaman (Cadangan Offline)</button>
+          </div>
+        </div>
+
+        <div class="assumption-box" style="margin-top:18px;">
+          <strong>📚 Fakta Sains & Sumber Rujukan Umum:</strong>
+          <ul style="margin:6px 0 0 18px; padding:0;">
+            <li><strong>Buku Teks IPA SMP/MTs Kelas VII Kurikulum Merdeka</strong> (Kemendikbudristek) — Materi Klasifikasi Makhluk Hidup, Perubahan Fisika/Kimia, & Ekologi/Pencemaran Lingkungan.</li>
+            <li><strong>Standar Nasional Indonesia (SNI 19-7030-2004)</strong> tentang <em>Spesifikasi Kompos dari Sampah Organik Domestik</em> — acuan rasio C:N, suhu fase termofilik, kadar air, dan ciri fisik kematangan kompos.</li>
+            <li><strong>Kementerian Lingkungan Hidup dan Kehutanan (KLHK) & Kementerian Pertanian RI</strong> — Panduan pengolahan sampah organik rumah tangga dan pembuatan kompos aerobik sederhana (metode ember aerasi/Takakura).</li>
+          </ul>
+        </div>
+
+        <div class="stage-footer">
+          <button type="button" class="btn btn-secondary" data-prev="8">← Kembali Tinjau Misi 7</button>
+          <span></span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL KONFIRMASI MULAI ULANG -->
+  <div class="modal-backdrop" id="modal-reset" role="dialog" aria-modal="true" aria-labelledby="modal-reset-title">
+    <div class="modal-box">
+      <h3 id="modal-reset-title" style="margin-top:0; color:#991b1b;">⚠️ Mulai Ulang Seluruh Misi?</h3>
+      <p style="font-size:0.92rem;">Semua jawaban, data tabel Lab Maya, poin, dan lencana yang sudah tersimpan di perangkat ini akan dihapus dan dimulai dari awal.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-cancel">Batal</button>
+        <button type="button" class="btn btn-amber btn-sm" id="btn-reset-confirm" style="background:#dc2626;">Ya, Hapus & Mulai Ulang</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti-burst" id="confetti-layer" aria-hidden="true"></div>
+
+  <script>
+    /* ============================================================================
+     * KONFIGURASI UTAMA (MUDAH DIEDIT OLEH GURU)
+     * Seluruh identitas, materi kuis, parameter simulasi, dan rubrik tersimpan di sini.
+     * ============================================================================ */
+    const CONFIG = {
+      storageKey: "mpi_kompos_smpn3balung_v2",
+      school: "SMPN 3 Balung",
+      gradePhase: "SMP / Kelas VII / Fase D",
+      subject: "Kokurikuler Lintas Mapel: IPA, Matematika, Bahasa Indonesia, Informatika",
+      topic: "Pengolahan Sampah",
+      duration: "4 JP (± 40 menit)",
+      objectives: [
+        "Mengklasifikasikan jenis sampah (hijau, cokelat, anorganik) dan menyusun algoritma pengomposan.",
+        "Menganalisis pengaruh rasio C:N, kelembapan, dan aerasi terhadap suhu, waktu matang, dan massa kompos melalui Lab Maya serta menghitung rasio campurannya.",
+        "Merancang komposter sederhana yang sesuai bagi petani dan pedagang serta menuliskan langkah prosedurnya."
+      ],
+      stages: [
+        { id: 0, short: "0. Identitas", badge: "Rekrut Detektif", icon: "🪪", mascot: "Isi identitasmu dulu ya! Detektif Sains SMPN 3 Balung siap menerima misi pengolahan sampah." },
+        { id: 1, short: "1. Masalah", badge: "Penyelidik Lapangan", icon: "🔍", mascot: "Amati masalah tumpukan sayur pedagang & jerami petani. Mengapa sayur di plastik tertutup cepat bau busuk?" },
+        { id: 2, short: "2. Konsep", badge: "Ahli Pemilah", icon: "🧠", mascot: "Pelajari 3 tab konsep lalu pilah 6 temuan sampah dan susun algoritma pengomposannya!" },
+        { id: 3, short: "3. Lab Maya", badge: "Ilmuwan Lab Maya", icon: "🧪", mascot: "Uji variabel di Lab Maya! Rekam minimal 3 percobaan berbeda ke tabel untuk menemukan rumus kompos terbaik." },
+        { id: 4, short: "4. Olah Data", badge: "Matematikawan Kompos", icon: "📊", mascot: "Lihat grafik dari datamu! Hitung rasio paling sederhana, penyusutan massa, dan kebutuhan bahan petani." },
+        { id: 5, short: "5. Rancang", badge: "Insinyur Eco-Tech", icon: "🛠️", mascot: "Rancang komposter sederhana yang murah dan efektif! Hati-hati memilih sistem aerasi agar tidak anaerob." },
+        { id: 6, short: "6. Simpulkan", badge: "Pemikir Reflektif", icon: "📝", mascot: "Bandingkan hasil Lab Maya dengan hipotesis awalmu di Misi 1 dan kaitkan dengan lingkungan Balung." },
+        { id: 7, short: "7. Evaluasi", badge: "Master Detektif", icon: "🎯", mascot: "Selesaikan 5 soal tantangan lintas mapel! Gunakan petunjuk jika ragu, lalu periksa nilaimu." },
+        { id: 8, short: "8. Rekap PDF", badge: "Sertifikat Selesai", icon: "🏆", mascot: "Hebat! Periksa kelengkapan seluruh misi lalu unduh Laporan LKPD PDF untuk dikumpulkan ke guru." }
+      ],
+      /* Parameter Model Ilmiah Lab Maya Pengomposan */
+      simModel: {
+        totalMassKg: 10.0,     // Variabel kontrol: massa awal total 10,0 kg
+        volumeLiters: 25,      // Variabel kontrol: wadah 25 L
+        ambientTempC: 28.0,    // Suhu awal / lingkungan 28,0 °C
+        simDays: 42,           // Durasi pengamatan 42 hari (6 minggu)
+        // Bahan Hijau (sisa sayur pasar): 80% air, 20% padatan; padatan 45% C, 3% N (C:N = 15:1)
+        greenCPerKg: 90.0,     // gram C per kg basah
+        greenNPerKg: 6.0,      // gram N per kg basah
+        greenDryFrac: 0.20,
+        // Bahan Cokelat (jerami/daun kering): 15% air, 85% padatan; padatan 48% C, 0.6% N (C:N = 80:1)
+        brownCPerKg: 408.0,    // gram C per kg bahan kering udara
+        brownNPerKg: 5.1,      // gram N per kg bahan kering udara
+        brownDryFrac: 0.85,
+        optCNMin: 25,
+        optCNMax: 30,
+        optMoistMin: 45,
+        optMoistMax: 60,
+        optAerMin: 2,
+        optAerMax: 4
+      },
+      /* Item Pemilahan Misi 2A */
+      sortingItems: [
+        { id: "s1", label: "🥬 Sisa sayur kangkung, sawi, & kol layu dari pedagang pasar", answer: "hijau", hint: "Sayuran segar/layu kaya nitrogen dan berkadar air tinggi." },
+        { id: "s2", label: "🌾 Jerami padi & daun mangga kering dari lahan petani", answer: "cokelat", hint: "Daun/jerami kering berwarna cokelat, kaya karbon, dan berongga." },
+        { id: "s3", label: "🧴 Botol plastik air mineral & kantong kresek pembungkus", answer: "anorganik", hint: "Plastik adalah polimer sintetis yang tidak bisa diurai mikroba komposter." },
+        { id: "s4", label: "🍌 Kulit pisang & potongan pepaya busuk", answer: "hijau", hint: "Sisa buah-buahan lembap termasuk bahan organik hijau (kaya N)." },
+        { id: "s5", label: "📦 Sekam padi kering & sobekan kardus polos tanpa plastik", answer: "cokelat", hint: "Sekam & kardus polos kering mengandung selulosa tinggi (sumber karbon)." },
+        { id: "s6", label: "🔋 Baterai bekas senter & pecahan kaca", answer: "anorganik", hint: "Baterai mengandung logam berat (B3) dan kaca berbahaya bagi tanah." }
+      ],
+      /* Langkah Algoritma Misi 2B (urutan benar = index 1..5) */
+      algoStepsCorrect: [
+        { id: "a1", order: 1, text: "Pilah sampah organik dari plastik/B3, lalu cacah bahan berukuran ± 2–4 cm." },
+        { id: "a2", order: 2, text: "Campurkan bahan cokelat (karbon) dan bahan hijau (nitrogen) hingga rasio C:N seimbang." },
+        { id: "a3", order: 3, text: "Atur kelembapan tumpukan sekitar 45%–60% (lembap seperti spons diperas, tidak becek)." },
+        { id: "a4", order: 4, text: "Aduk tumpukan 2–3 kali seminggu agar pasokan oksigen (aerasi) merata ke seluruh bagian." },
+        { id: "a5", order: 5, text: "Panen kompos setelah suhu turun ke ±28–30°C, berwarna cokelat kehitaman, gembur, dan berbau tanah." }
+      ],
+      /* 5 Soal Evaluasi Akhir Misi 7 */
+      evalQuestions: [
+        {
+          id: "q1",
+          mapel: "IPA",
+          question: "Seorang siswa mencampur sisa sayur pasar tanpa menambahkan daun kering lalu menutup rapat ember tanpa lubang udara. Seminggu kemudian komposter berbau busuk tajam. Penyebab ilmiahnya adalah...",
+          options: [
+            "A. Proses berlangsung secara anaerob karena kekurangan O₂ dan kelebihan air/nitrogen sehingga muncul gas berbau seperti amonia.",
+            "B. Sisa sayur kekurangan sinar matahari sehingga tidak dapat melakukan fotosintesis.",
+            "C. Suhu di dalam ember terlalu tinggi melebihi 90°C sehingga sayuran terbakar.",
+            "D. Bakteri pengurai mati karena tidak ada campuran plastik di dalam ember."
+          ],
+          correct: 0,
+          hint1: "Ingat perbedaan proses aerob (cukup oksigen) dan anaerob (kurang oksigen).",
+          hint2: "Sisa sayur sangat basah & tinggi N; tanpa rongga udara dan pengadukan, mikroba anaerob mendominasi dan menghasilkan bau.",
+          explanation: "Pembusukan tanpa pasokan oksigen (anaerob) dan rasio C:N terlalu rendah memicu timbulnya gas amonia (NH₃) dan hidrogen sulfida (H₂S) yang berbau busuk."
+        },
+        {
+          id: "q2",
+          mapel: "IPA",
+          question: "Mengapa pada hari ke-4 hingga ke-8 pengomposan aerobik yang sehat, suhu tumpukan dapat naik hingga sekitar 50–58°C (fase termofilik)?",
+          options: [
+            "A. Karena wadah ember menyerap panas matahari secara berlebihan.",
+            "B. Karena aktivitas respirasi mikroorganisme pengurai yang sangat aktif melepaskan energi panas, sekaligus membantu membunuh bibit penyakit.",
+            "C. Karena reaksi pembakaran kimia akibat bercampurnya plastik dan air.",
+            "D. Karena pengadukan terlalu sering memanaskan dinding ember."
+          ],
+          correct: 1,
+          hint1: "Mikroorganisme adalah makhluk hidup yang bernapas (respirasi) saat menguraikan makanan.",
+          hint2: "Fase termofilik justru menandakan mikroba bekerja optimal dan suhu hangatnya bermanfaat memusnahkan patogen serta biji gulma.",
+          explanation: "Mikroba pengurai melepaskan energi panas saat menguraikan senyawa organik secara aerobik. Panas 45–60°C efektif mematikan patogen dan biji gulma."
+        },
+        {
+          id: "q3",
+          mapel: "Matematika",
+          question: "Dari 20 kg campuran sampah organik awal, setelah matang diperoleh 8 kg kompos gembur. Berapa persentase penyusutan massa kompos tersebut?",
+          options: [
+            "A. 40%",
+            "B. 50%",
+            "C. 60%",
+            "D. 80%"
+          ],
+          correct: 2,
+          hint1: "Hitung dahulu selisih penyusutannya: Massa awal − Massa akhir.",
+          hint2: "Penyusutan = (20 − 8) = 12 kg. Persentase = (12 / 20) × 100%.",
+          explanation: "Massa berkurang sebesar 20 − 8 = 12 kg (menguap sebagai CO₂ dan uap air). Jadi penyusutan = (12 / 20) × 100% = 60%."
+        },
+        {
+          id: "q4",
+          mapel: "Informatika",
+          question: "Dalam logika algoritma perawatan komposter: JIKA kompos terasa kering seperti debu dan suhunya tidak kunjung naik, MAKA tindakan yang tepat adalah...",
+          options: [
+            "A. Menambahkan lebih banyak plastik cacah agar panas terjaga.",
+            "B. Menyiram/menyemprot air secukupnya hingga lembap (45–60%) dan menambah sedikit bahan hijau.",
+            "C. Menjemur komposter di bawah terik matahari agar makin kering.",
+            "D. Menghentikan seluruh pengadukan selama 3 bulan."
+          ],
+          correct: 1,
+          hint1: "Mikroba membutuhkan air agar enzim pencernanya dapat bekerja.",
+          hint2: "Jika kondisi input 'terlalu kering', cabang aksi harus menaikkan kelembapan ke rentang 45–60%.",
+          explanation: "Sesuai logika percabangan JIKA–MAKA, kondisi terlalu kering menghambat metabolisme mikroba sehingga harus diatasi dengan membasahi secukupnya hingga lembap."
+        },
+        {
+          id: "q5",
+          mapel: "Bahasa Indonesia",
+          question: "Manakah kalimat langkah teks prosedur pembuatan kompos yang paling efektif, jelas, dan menggunakan kata kerja imperatif (perintah) yang tepat?",
+          options: [
+            "A. Sebaiknya kita mungkin bisa mencoba memasukkan daun jika kita sedang sempat.",
+            "B. Mengapa kompos harus dicacah supaya cepat hancur oleh bakteri?",
+            "C. Cacahlah sisa sayuran dan daun kering berukuran ± 2–4 cm, lalu campurkan secara merata di dalam ember berventilasi.",
+            "D. Komposter adalah alat yang bagus dan warnanya hijau cerah."
+          ],
+          correct: 2,
+          hint1: "Ciri teks prosedur adalah menggunakan kalimat perintah (imperatif) dan ukuran yang jelas.",
+          hint2: "Cari kalimat yang diawali kata kerja perintah langsung serta mencantumkan ukuran spesifik.",
+          explanation: "Kalimat C menggunakan kata kerja perintah ('Cacahlah', 'campurkan') serta ukuran yang jelas (± 2–4 cm), sesuai kaidah teks prosedur."
+        }
+      ]
+    };
+
+    /* ============================================================================
+     * STATE APLIKASI & PENYIMPANAN OTOMATIS (localStorage)
+     * ============================================================================ */
+    const DEFAULT_STATE = {
+      currentStage: 0,
+      maxUnlocked: 0,
+      points: 0,
+      badgesEarned: [],
+      fontScale: 1,
+      soundEnabled: true,
+      student: {
+        nama: "",
+        kelas: "",
+        absen: "",
+        tanggal: ""
+      },
+      m1: {
+        masalahPilihan: "",
+        masalahCheckedCorrect: false,
+        pertanyaan: "",
+        hipotesis: ""
+      },
+      m2: {
+        sorting: {},       // { s1: "hijau", ... }
+        sortCheckedCorrect: false,
+        algoOrder: ["a3", "a1", "a5", "a2", "a4"], // Urutan awal acak deterministik
+        algoCheckedCorrect: false
+      },
+      m3: {
+        brownKg: 2.5,
+        moistPct: 55,
+        aerFreq: 3,
+        trials: [],        // Array objek data simulasi terekam
+        varBebas: "",
+        varTerikat: "",
+        varKontrol: "",
+        catatanLab: ""
+      },
+      m4: {
+        mathRasio: "",
+        mathSusut: "",
+        mathPetani: "",
+        mathChecked: false,
+        mathScore: 0,
+        interpretasi: ""
+      },
+      m5: {
+        namaDesain: "",
+        wadah: "ember",
+        aerasi: "pipa_tengah",
+        starter: "kompos_lama",
+        alasan: "",
+        prediksi: "",
+        prosedur: ""
+      },
+      m6: {
+        kesimpulan: "",
+        kaitanLokal: "",
+        refRating: "",
+        refTeks: ""
+      },
+      m7: {
+        answers: {},       // { q1: 0, ... }
+        submitted: false,
+        score: 0
+      }
+    };
+
+    let state = loadState();
+    let simAnimId = null;
+    let lastSimResult = null;
+    let simHasRunForCurrentParams = false;
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function getTodayID() {
+      const d = new Date();
+      return d.toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" });
+    }
+
+    function loadState() {
+      let s = cloneDefault();
+      try {
+        const raw = localStorage.getItem(CONFIG.storageKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          // Gabungkan aman agar struktur baru tetap utuh
+          s = {
+            ...s,
+            ...parsed,
+            student: { ...s.student, ...(parsed.student || {}) },
+            m1: { ...s.m1, ...(parsed.m1 || {}) },
+            m2: { ...s.m2, ...(parsed.m2 || {}) },
+            m3: { ...s.m3, ...(parsed.m3 || {}) },
+            m4: { ...s.m4, ...(parsed.m4 || {}) },
+            m5: { ...s.m5, ...(parsed.m5 || {}) },
+            m6: { ...s.m6, ...(parsed.m6 || {}) },
+            m7: { ...s.m7, ...(parsed.m7 || {}) }
+          };
+        }
+      } catch (e) {
+        console.warn("localStorage tidak tersedia, memakai memori sesi:", e);
+      }
+      if (!s.student.tanggal) {
+        s.student.tanggal = getTodayID();
+      }
+      return s;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(CONFIG.storageKey, JSON.stringify(state));
+      } catch (e) {
+        // Abaikan bila kuota/izin storage diblokir
+      }
+    }
+
+    /* ============================================================================
+     * AUDIO WEBAUDIO RINGAN & EFEK VISUAL MIKRO
+     * ============================================================================ */
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        if (type === "ok") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (type === "warn") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.linearRampToValueAtTime(220, now + 0.14);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        } else if (type === "pop") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(640, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function triggerConfetti() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const layer = document.getElementById("confetti-layer");
+      layer.innerHTML = "";
+      const colors = ["#10b981", "#22d3ee", "#f59e0b", "#34d399", "#3b82f6"];
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement("span");
+        dot.className = "confetti-dot";
+        dot.style.left = Math.random() * 100 + "vw";
+        dot.style.background = colors[i % colors.length];
+        dot.style.animationDelay = (Math.random() * 0.25) + "s";
+        layer.appendChild(dot);
+      }
+      setTimeout(() => { layer.innerHTML = ""; }, 1700);
+    }
+
+    function awardBadge(stageId, pts) {
+      if (!state.badgesEarned.includes(stageId)) {
+        state.badgesEarned.push(stageId);
+        state.points += pts;
+        playTone("ok");
+        triggerConfetti();
+        showToast(`🏅 Lencana Baru: ${CONFIG.stages[stageId].badge} (+${pts} poin)!`);
+        saveState();
+        updateHUD();
+      }
+    }
+
+    /* ============================================================================
+     * MODEL ILMIAH SIMULATOR PENGOMPOSAN (BERDOKUMENTASI)
+     * ============================================================================ */
+    function runCompostModel(brownKg, moistPct, aerFreq) {
+      const M = CONFIG.simModel;
+      const greenKg = Number((M.totalMassKg - brownKg).toFixed(1));
+
+      // 1. Neraca massa C dan N awal (gram) -> Rasio C:N
+      const totalC = greenKg * M.greenCPerKg + brownKg * M.brownCPerKg;
+      const totalN = greenKg * M.greenNPerKg + brownKg * M.brownNPerKg;
+      const cnRatio = totalC / totalN;
+
+      // 2. Faktor efisiensi masing-masing variabel pembatas (0..1)
+      let fCN = 1.0;
+      if (cnRatio < M.optCNMin) {
+        fCN = Math.max(0.55, 1 - 0.045 * (M.optCNMin - cnRatio));
+      } else if (cnRatio > M.optCNMax) {
+        fCN = Math.max(0.25, 1 - 0.024 * (cnRatio - M.optCNMax));
+      }
+
+      let fW = 1.0;
+      if (moistPct < M.optMoistMin) {
+        fW = Math.max(0.20, 1 - 0.035 * (M.optMoistMin - moistPct));
+      } else if (moistPct > M.optMoistMax) {
+        fW = Math.max(0.25, 1 - 0.032 * (moistPct - M.optMoistMax));
+      }
+
+      let fA = 1.0;
+      if (aerFreq === 0) {
+        fA = 0.38; // Difusi oksigen sangat terbatas -> dominan anaerob
+      } else if (aerFreq === 1) {
+        fA = 0.82;
+      } else if (aerFreq > M.optAerMax) {
+        // Pengadukan terlalu sering mendinginkan inti tumpukan
+        fA = 1 - 0.045 * (aerFreq - M.optAerMax);
+      }
+
+      const efficiency = fCN * fW * fA;
+
+      // 3. Suhu Puncak (°C) pada wadah 25 L
+      const heatRetention = 1 - Math.max(0, aerFreq - M.optAerMax) * 0.05;
+      const peakTemp = Number((M.ambientTempC + 30.0 * Math.pow(efficiency, 0.75) * heatRetention).toFixed(1));
+      const peakDay = 5 + 8 * (1 - efficiency);
+
+      // Kurva suhu harian t = 0..42 hari
+      const tempCurve = [];
+      for (let day = 0; day <= M.simDays; day++) {
+        if (day === 0) {
+          tempCurve.push(M.ambientTempC);
+        } else {
+          const r = day / peakDay;
+          const val = M.ambientTempC + (peakTemp - M.ambientTempC) * Math.pow(r, 1.3) * Math.exp(1.3 * (1 - r));
+          tempCurve.push(Number(val.toFixed(1)));
+        }
+      }
+
+      // 4. Perkiraan lama pematangan (hari)
+      const matureDays = Math.min(90, Math.round(24 / Math.pow(efficiency, 0.65)));
+
+      // 5. Kekekalan Massa: padatan kering & kadar air akhir hari ke-42
+      const initialDryMass = greenKg * M.greenDryFrac + brownKg * M.brownDryFrac;
+      const progress42 = Math.min(1.0, M.simDays / matureDays);
+      // Sekitar 38% padatan organik terdekomposisi menjadi CO2 & H2O saat matang penuh
+      const remainingDryMass = initialDryMass * (1 - 0.38 * progress42);
+
+      const isAnaerobic = (moistPct > 65 || aerFreq === 0 || cnRatio < 20);
+      let targetWaterFrac;
+      if (isAnaerobic) {
+        targetWaterFrac = Math.max(0.48, moistPct / 100 - 0.06);
+      } else {
+        targetWaterFrac = Math.min(0.50, Math.max(0.24, (moistPct / 100) * (1 - 0.22 * progress42)));
+      }
+      const finalMassKg = Number((remainingDryMass / (1 - targetWaterFrac)).toFixed(2));
+
+      // 6. Penentuan status kualitatif (mencegah miskonsepsi)
+      let status = "";
+      let statusLevel = "warn"; // ok | warn | err
+      if (!isAnaerobic && efficiency >= 0.78 && matureDays <= 30 && moistPct >= 45 && moistPct <= 60) {
+        status = "Aerob Optimal (Matang Gembur, Bau Tanah)";
+        statusLevel = "ok";
+      } else if (!isAnaerobic && efficiency >= 0.55 && matureDays <= 42) {
+        status = "Aerob Baik (Matang dalam 6 Minggu)";
+        statusLevel = "ok";
+      } else if (isAnaerobic) {
+        status = "Anaerob / Berbau Busuk (Kurang O₂ atau Terlalu Basah/N)";
+        statusLevel = "err";
+      } else if (moistPct < 40) {
+        status = "Terlalu Kering (Mikroba Tidak Aktif, Belum Matang)";
+        statusLevel = "warn";
+      } else {
+        status = "Proses Lambat (Rasio C:N Tinggi, Belum Matang Penuh)";
+        statusLevel = "warn";
+      }
+
+      return {
+        brownKg: Number(brownKg.toFixed(1)),
+        greenKg,
+        cnRatio: Number(cnRatio.toFixed(1)),
+        moistPct,
+        aerFreq,
+        efficiency: Number(efficiency.toFixed(2)),
+        peakTemp,
+        matureDays,
+        finalMassKg,
+        status,
+        statusLevel,
+        isAnaerobic,
+        tempCurve
+      };
+    }
+
+    /* ============================================================================
+     * RENDER HUD, STEPPER, MASKOT & NAVIGASI
+     * ============================================================================ */
+    function formatNumID(n, decimals = 1) {
+      return Number(n).toFixed(decimals).replace(".", ",");
+    }
+
+    function updateHUD() {
+      document.getElementById("hud-name").textContent = state.student.nama ? `${state.student.nama} (${state.student.kelas || "-"})` : "Belum diisi";
+      document.getElementById("hud-points").textContent = state.points;
+      document.getElementById("hud-badges").textContent = `${state.badgesEarned.length} / 8`;
+
+      const pct = Math.round((state.badgesEarned.length / 8) * 100);
+      document.getElementById("hud-progress-pct").textContent = `${pct}%`;
+      document.getElementById("hud-progress-fill").style.width = `${pct}%`;
+      document.getElementById("hud-progressbar").setAttribute("aria-valuenow", pct);
+
+      const sb = document.getElementById("btn-sound");
+      sb.textContent = state.soundEnabled ? "🔊 Suara: Nyala" : "🔇 Suara: Mati";
+      sb.setAttribute("aria-pressed", String(state.soundEnabled));
+    }
+
+    function renderStepper() {
+      const nav = document.getElementById("stepper-nav");
+      nav.innerHTML = "";
+      CONFIG.stages.forEach((st) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isUnlocked = st.id <= state.maxUnlocked;
+        const isDone = state.badgesEarned.includes(st.id);
+        const isActive = st.id === state.currentStage;
+        btn.className = "step-btn" + (isActive ? " active" : isDone ? " done" : isUnlocked ? " unlocked" : "");
+        btn.disabled = !isUnlocked;
+        btn.innerHTML = `<span>${st.icon}</span><span>${st.short}</span>${isDone ? "<span>✓</span>" : ""}`;
+        btn.setAttribute("aria-current", isActive ? "step" : "false");
+        btn.addEventListener("click", () => {
+          if (isUnlocked) goToStage(st.id);
+        });
+        nav.appendChild(btn);
+      });
+    }
+
+    function goToStage(stageId) {
+      state.currentStage = stageId;
+      document.querySelectorAll(".mission-stage").forEach((el, idx) => {
+        el.classList.toggle("active", idx === stageId);
+      });
+      document.getElementById("mascot-text").textContent = CONFIG.stages[stageId].mascot;
+      renderStepper();
+      saveState();
+
+      // Hook khusus saat masuk ke tahapan tertentu
+      if (stageId === 3) drawLabCanvas(lastSimResult || runCompostModel(state.m3.brownKg, state.m3.moistPct, state.m3.aerFreq), 0);
+      if (stageId === 4) prepareMission4();
+      if (stageId === 5) updateDesignPreview();
+      if (stageId === 6) {
+        document.getElementById("m6-recap-hypo").textContent = state.m1.hipotesis ? `"${state.m1.hipotesis}"` : "(Belum ada hipotesis di Misi 1)";
+      }
+      if (stageId === 8) renderFinalSummary();
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ============================================================================
+     * HELPER FEEDBACK & HINT
+     * ============================================================================ */
+    function showFeedback(elId, type, html) {
+      const box = document.getElementById(elId);
+      if (!box) return;
+      box.className = `feedback-box show ${type}`;
+      box.innerHTML = html;
+    }
+
+    function hideFeedback(elId) {
+      const box = document.getElementById(elId);
+      if (box) box.className = "feedback-box";
+    }
+
+    const hintMemory = {};
+    const HINTS = {
+      m1: [
+        "Petunjuk 1: Sisa sayur yang basah dan dibungkus plastik rapat tidak mendapatkan aliran udara (oksigen).",
+        "Petunjuk 2: Penguraian tanpa oksigen disebut proses anaerob—mikroba anaerob menghasilkan gas berbau busuk."
+      ],
+      sort: [
+        "Petunjuk 1: Bahan Hijau = sisa tanaman/buah segar yang lembap. Bahan Cokelat = bahan kering berserat kayu/kertas.",
+        "Petunjuk 2: Plastik, kaca, dan baterai tidak dapat diurai di komposter sehingga harus masuk kategori Anorganik & B3."
+      ],
+      algo: [
+        "Petunjuk 1: Sebelum mencampur bahan, kita wajib memisahkan sampah berbahaya/plastik dan mengecilkan ukurannya.",
+        "Petunjuk 2: Urutan logisnya: Pilah & Cacah → Campur Cokelat+Hijau → Atur Kelembapan → Aduk Rutin → Panen saat Suhu Turun."
+      ],
+      math1: [
+        "Petunjuk 1: Bagi kedua bilangan (Massa Cokelat dan Massa Hijau) dengan faktor persekutuan terbesarnya agar menjadi bilangan bulat sederhana.",
+        "Petunjuk 2: Contoh jika Cokelat = 2,5 kg dan Hijau = 7,5 kg, bagi keduanya dengan 2,5 sehingga menjadi 1 : 3."
+      ],
+      math2: [
+        "Petunjuk 1: Kurangkan massa awal (10,0 kg) dengan massa akhir kompos, lalu bagi dengan 10,0 kg.",
+        "Petunjuk 2: Kalikan hasil pembagian itu dengan 100 untuk mendapatkan persen (%)."
+      ],
+      math3: [
+        "Petunjuk 1: Perbandingan Cokelat : Hijau = 1 : 3 artinya jumlah bahan cokelat adalah 1/3 dari jumlah bahan hijau.",
+        "Petunjuk 2: Hitunglah 15 kg dibagi 3!"
+      ]
+    };
+
+    document.addEventListener("click", (e) => {
+      const hintBtn = e.target.closest("[data-hint]");
+      if (!hintBtn) return;
+      const key = hintBtn.dataset.hint;
+      const arr = HINTS[key];
+      if (!arr) return;
+      hintMemory[key] = ((hintMemory[key] || 0) % arr.length) + 1;
+      const idx = hintMemory[key] - 1;
+      const el = document.getElementById(`hint-${key}`);
+      if (el) {
+        el.textContent = arr[idx];
+        el.classList.add("show");
+        playTone("pop");
+      }
+    });
+
+    /* ============================================================================
+     * TAHAP 1 & 2: AKTIVITAS PEMILAHAN & ALGORITMA
+     * ============================================================================ */
+    function renderSortingActivity() {
+      const wrap = document.getElementById("sorting-container");
+      wrap.innerHTML = "";
+      CONFIG.sortingItems.forEach((item) => {
+        const picked = state.m2.sorting[item.id] || "";
+        const card = document.createElement("div");
+        card.className = "sort-item-card";
+        card.id = `sort-card-${item.id}`;
+        card.innerHTML = `
+          <div style="font-weight:700; font-size:0.9rem;">${item.label}</div>
+          <div class="sort-actions">
+            <button type="button" class="bin-btn ${picked === "hijau" ? "picked" : ""}" data-sort-id="${item.id}" data-bin="hijau">🌿 Organik Hijau (N)</button>
+            <button type="button" class="bin-btn ${picked === "cokelat" ? "picked" : ""}" data-sort-id="${item.id}" data-bin="cokelat">🍂 Organik Cokelat (C)</button>
+            <button type="button" class="bin-btn ${picked === "anorganik" ? "picked" : ""}" data-sort-id="${item.id}" data-bin="anorganik">♻️ Anorganik / B3</button>
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    document.getElementById("sorting-container").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-sort-id]");
+      if (!btn) return;
+      state.m2.sorting[btn.dataset.sortId] = btn.dataset.bin;
+      state.m2.sortCheckedCorrect = false;
+      playTone("pop");
+      saveState();
+      renderSortingActivity();
+    });
+
+    document.getElementById("btn-check-sort").addEventListener("click", () => {
+      let answered = 0;
+      let correct = 0;
+      CONFIG.sortingItems.forEach((item) => {
+        const picked = state.m2.sorting[item.id];
+        const card = document.getElementById(`sort-card-${item.id}`);
+        card.classList.remove("correct", "wrong");
+        if (picked) answered++;
+        if (picked === item.answer) {
+          correct++;
+          card.classList.add("correct");
+        } else if (picked) {
+          card.classList.add("wrong");
+        }
+      });
+
+      if (answered < CONFIG.sortingItems.length) {
+        playTone("warn");
+        showFeedback("fb-sort", "warn", `Kamu baru memilah ${answered} dari ${CONFIG.sortingItems.length} item. Lengkapi semuanya ya!`);
+        return;
+      }
+
+      if (correct === CONFIG.sortingItems.length) {
+        state.m2.sortCheckedCorrect = true;
+        playTone("ok");
+        showFeedback("fb-sort", "ok", "🎉 Tepat sekali! Semua 6 item berhasil dipilah dengan benar. Bahan berbahaya/plastik sudah aman disingkirkan!");
+      } else {
+        state.m2.sortCheckedCorrect = false;
+        playTone("warn");
+        showFeedback("fb-sort", "err", `Masih ada ${CONFIG.sortingItems.length - correct} item yang kurang tepat (ditandai merah). Coba perbaiki lalu cek ulang!`);
+      }
+      saveState();
+    });
+
+    function renderAlgoActivity() {
+      const wrap = document.getElementById("algo-container");
+      wrap.innerHTML = "";
+      state.m2.algoOrder.forEach((stepId, idx) => {
+        const stepObj = CONFIG.algoStepsCorrect.find((x) => x.id === stepId);
+        const row = document.createElement("div");
+        row.className = "algo-row";
+        row.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="algo-num">${idx + 1}</span>
+            <span style="font-size:0.89rem;">${stepObj.text}</span>
+          </div>
+          <div class="algo-arrows">
+            <button type="button" class="btn btn-secondary btn-sm" data-move="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""} aria-label="Pindah langkah ${idx + 1} ke atas">▲</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-move="down" data-idx="${idx}" ${idx === state.m2.algoOrder.length - 1 ? "disabled" : ""} aria-label="Pindah langkah ${idx + 1} ke bawah">▼</button>
+          </div>
+        `;
+        wrap.appendChild(row);
+      });
+    }
+
+    document.getElementById("algo-container").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-move]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.idx);
+      const dir = btn.dataset.move;
+      const arr = state.m2.algoOrder;
+      if (dir === "up" && idx > 0) {
+        [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+      } else if (dir === "down" && idx < arr.length - 1) {
+        [arr[idx + 1], arr[idx]] = [arr[idx], arr[idx + 1]];
+      }
+      state.m2.algoCheckedCorrect = false;
+      playTone("pop");
+      saveState();
+      renderAlgoActivity();
+    });
+
+    document.getElementById("btn-check-algo").addEventListener("click", () => {
+      const correctOrder = CONFIG.algoStepsCorrect.map((x) => x.id);
+      const isRight = state.m2.algoOrder.every((id, i) => id === correctOrder[i]);
+      if (isRight) {
+        state.m2.algoCheckedCorrect = true;
+        playTone("ok");
+        showFeedback("fb-algo", "ok", "✅ Algoritma pengomposan tersusun sangat logis dari hulu ke hilir! Siap menuju Lab Maya!");
+      } else {
+        state.m2.algoCheckedCorrect = false;
+        playTone("warn");
+        showFeedback("fb-algo", "warn", "Urutan algoritma belum tepat. Ingat: pilah & cacah dahulu sebelum dicampur, diatur kelembapannya, diaduk rutin, dan dipanen di akhir.");
+      }
+      saveState();
+    });
+
+    /* ============================================================================
+     * TAHAP 3: LAB MAYA KANVAS & TABEL PERCOBAAN
+     * ============================================================================ */
+    function updateLabSlidersUI() {
+      const b = Number(document.getElementById("sld-brown").value);
+      const g = Number((CONFIG.simModel.totalMassKg - b).toFixed(1));
+      const m = Number(document.getElementById("sld-moist").value);
+      const a = Number(document.getElementById("sld-aer").value);
+
+      state.m3.brownKg = b;
+      state.m3.moistPct = m;
+      state.m3.aerFreq = a;
+
+      document.getElementById("val-brown").textContent = `${formatNumID(b, 1)} kg`;
+      document.getElementById("val-green").textContent = `${formatNumID(g, 1)} kg`;
+      document.getElementById("val-moist").textContent = `${m} %`;
+      document.getElementById("val-aer").textContent = `${a} kali/mgg`;
+
+      // Hitung Rasio C:N seketika sebagai pratinjau
+      const preview = runCompostModel(b, m, a);
+      document.getElementById("out-cn").textContent = `${formatNumID(preview.cnRatio, 1)} : 1`;
+
+      // Saat slider berubah, reset kesiapan rekam agar siswa menjalankan simulasi parameter baru
+      simHasRunForCurrentParams = false;
+      document.getElementById("btn-record-trial").disabled = true;
+      document.getElementById("out-temp").textContent = "-- °C";
+      document.getElementById("out-days").textContent = "-- hari";
+      document.getElementById("out-mass").textContent = "-- kg";
+      document.getElementById("sim-day-display").textContent = "Hari ke-0 / 42 • Parameter Baru Siap Diuji";
+      document.getElementById("out-status-bar").innerHTML = "Status: Klik <strong>Jalankan Simulasi (42 Hari)</strong> untuk mengamati proses.";
+
+      drawLabCanvas(preview, 0);
+      saveState();
+    }
+
+    function drawLabCanvas(res, dayShown) {
+      const canvas = document.getElementById("lab-canvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Latar Futuristik Lab
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, "#022c22");
+      bgGrad.addColorStop(1, "#064e3b");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Grid halus
+      ctx.strokeStyle = "rgba(52, 211, 153, 0.12)";
+      ctx.lineWidth = 1;
+      for (let x = 20; x < W; x += 30) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 20; y < H; y += 30) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      // --- KIRI: VISUAL WADAH KOMPOSTER (x: 20..240) ---
+      const binX = 48, binY = 66, binW = 136, binH = 195;
+      const progress = dayShown / CONFIG.simModel.simDays;
+      const curTemp = res.tempCurve[Math.min(dayShown, res.tempCurve.length - 1)] || 28;
+
+      // Dinding wadah ember aerasi
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.strokeStyle = "#34d399";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(binX, binY, binW, binH, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      // Pipa aerasi tengah (jika aerasi > 0)
+      if (res.aerFreq > 0) {
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillRect(binX + binW / 2 - 7, binY - 12, 14, binH + 10);
+        ctx.fillStyle = "#0f172a";
+        for (let py = binY + 25; py < binY + binH - 15; py += 22) {
+          ctx.beginPath(); ctx.arc(binX + binW / 2, py, 2.3, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Isi Kompos (menyusut & berubah warna seiring hari)
+      const shrinkFactor = 1 - 0.34 * progress * Math.min(1, 42 / res.matureDays);
+      const fillH = Math.max(70, (binH - 22) * shrinkFactor);
+      const fillY = binY + binH - fillH - 4;
+
+      let compColor = "#65a30d"; // Awal segar hijau-cokelat
+      if (res.isAnaerobic) {
+        compColor = progress > 0.3 ? "#3f6212" : "#4d7c0f";
+      } else {
+        // Transisi halus ke cokelat gelap humus
+        const rCol = Math.round(101 - 45 * progress);
+        const gCol = Math.round(163 - 115 * progress);
+        const bCol = Math.round(13 + 12 * progress);
+        compColor = `rgb(${rCol}, ${gCol}, ${bCol})`;
+      }
+
+      ctx.fillStyle = compColor;
+      ctx.beginPath();
+      ctx.roundRect(binX + 5, fillY, binW - 10, fillH, 8);
+      ctx.fill();
+
+      // Gambar partikel cokelat/hijau atau gelembung uap panas / bau
+      for (let i = 0; i < 18; i++) {
+        const px = binX + 14 + ((i * 37) % (binW - 28));
+        const py = fillY + 12 + ((i * 29) % (fillH - 22));
+        ctx.fillStyle = i % 2 === 0 ? "rgba(254, 243, 199, 0.45)" : "rgba(187, 247, 208, 0.38)";
+        ctx.fillRect(px, py, 6, 3);
+      }
+
+      // Uap panas jika T > 42°C atau asap bau jika anaerob
+      if (dayShown > 0 && curTemp > 42) {
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.8)";
+        ctx.lineWidth = 2;
+        for (let w = 0; w < 3; w++) {
+          const wx = binX + 32 + w * 35;
+          ctx.beginPath();
+          ctx.moveTo(wx, fillY - 4);
+          ctx.quadraticCurveTo(wx - 7, fillY - 18, wx + 4, fillY - 32);
+          ctx.stroke();
+        }
+      } else if (dayShown > 3 && res.isAnaerobic) {
+        ctx.fillStyle = "rgba(248, 113, 113, 0.85)";
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillText("⚠ Gas Bau NH₃", binX + 28, binY - 14);
+      }
+
+      // Label Wadah
+      ctx.fillStyle = "#ecfdf5";
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Komposter 25 L", binX + binW / 2, binY + binH + 22);
+      ctx.font = "11px sans-serif";
+      ctx.fillStyle = "#a7f3d0";
+      ctx.fillText(res.aerFreq === 0 ? "Tanpa Pengadukan" : `Diaduk ${res.aerFreq}x/mgg`, binX + binW / 2, binY + binH + 38);
+
+      // Termometer vertikal kecil di sebelah wadah
+      const tX = 205, tY = 72, tW = 16, tH = 185;
+      ctx.fillStyle = "rgba(255,255,255,0.12)";
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(tX, tY, tW, tH, 8); ctx.fill(); ctx.stroke();
+
+      const tRatio = Math.min(1, Math.max(0, (curTemp - 20) / 45)); // skala 20..65°C
+      const mercH = tH * tRatio;
+      ctx.fillStyle = curTemp >= 45 ? "#f59e0b" : curTemp >= 36 ? "#34d399" : "#38bdf8";
+      ctx.beginPath(); ctx.roundRect(tX + 3, tY + tH - mercH, tW - 6, mercH, 5); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 11px sans-serif";
+      ctx.fillText(`${formatNumID(curTemp, 1)}°C`, tX + 8, tY - 10);
+
+      // --- KANAN: GRAFIK KURVA SUHU HARIAN (x: 265..635) ---
+      const gX = 285, gY = 42, gW = 345, gH = 225;
+      ctx.fillStyle = "rgba(0, 0, 0, 0.25)";
+      ctx.strokeStyle = "rgba(110, 231, 183, 0.4)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(gX, gY, gW, gH, 10); ctx.fill(); ctx.stroke();
+
+      // Zona termofilik (45 - 60°C)
+      const tempToY = (t) => gY + gH - ((t - 20) / 45) * gH;
+      const y60 = tempToY(60);
+      const y45 = tempToY(45);
+      ctx.fillStyle = "rgba(245, 158, 11, 0.15)";
+      ctx.fillRect(gX + 2, y60, gW - 4, y45 - y60);
+      ctx.fillStyle = "#fcd34d";
+      ctx.font = "10px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Zona Termofilik Sehat (45–60°C)", gX + 8, y60 + 13);
+
+      // Sumbu Y label
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#a7f3d0";
+      [25, 35, 45, 55, 65].forEach((tv) => {
+        const yy = tempToY(tv);
+        ctx.fillText(`${tv}°`, gX - 6, yy + 4);
+        ctx.strokeStyle = "rgba(255,255,255,0.08)";
+        ctx.beginPath(); ctx.moveTo(gX, yy); ctx.lineTo(gX + gW, yy); ctx.stroke();
+      });
+
+      // Sumbu X label
+      ctx.textAlign = "center";
+      [0, 7, 14, 21, 28, 35, 42].forEach((dv) => {
+        const xx = gX + (dv / 42) * gW;
+        ctx.fillText(`H-${dv}`, xx, gY + gH + 16);
+      });
+
+      // Plot kurva suhu hingga dayShown
+      if (dayShown >= 1) {
+        ctx.strokeStyle = res.isAnaerobic ? "#f87171" : "#22d3ee";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let d = 0; d <= dayShown; d++) {
+          const px = gX + (d / 42) * gW;
+          const py = tempToY(res.tempCurve[d]);
+          if (d === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Titik aktif saat ini
+        const cx = gX + (dayShown / 42) * gW;
+        const cy = tempToY(curTemp);
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Judul Grafik
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 12px sans-serif";
+      ctx.fillText("Kurva Suhu Komposter Selama 42 Hari (Data Simulasi)", gX + gW / 2, 26);
+    }
+
+    function executeLabSimulation() {
+      if (simAnimId) {
+        clearInterval(simAnimId);
+        simAnimId = null;
+      }
+      const res = runCompostModel(state.m3.brownKg, state.m3.moistPct, state.m3.aerFreq);
+      lastSimResult = res;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const finishSim = () => {
+        drawLabCanvas(res, CONFIG.simModel.simDays);
+        document.getElementById("sim-day-display").textContent = "Hari ke-42 / 42 • Simulasi Selesai";
+        document.getElementById("out-cn").textContent = `${formatNumID(res.cnRatio, 1)} : 1`;
+        document.getElementById("out-temp").textContent = `${formatNumID(res.peakTemp, 1)} °C`;
+        document.getElementById("out-days").textContent = res.matureDays >= 60 ? `> 60 hari (${res.matureDays} hr)` : `${res.matureDays} hari`;
+        document.getElementById("out-mass").textContent = `${formatNumID(res.finalMassKg, 2)} kg`;
+        document.getElementById("out-status-bar").innerHTML = `<strong>Status Kompos:</strong> ${res.status}`;
+        document.getElementById("out-status-bar").style.borderLeft =
+          res.statusLevel === "ok" ? "4px solid #34d399" : res.statusLevel === "err" ? "4px solid #f87171" : "4px solid #fbbf24";
+
+        simHasRunForCurrentParams = true;
+        document.getElementById("btn-record-trial").disabled = false;
+        playTone(res.statusLevel === "err" ? "warn" : "ok");
+      };
+
+      if (reducedMotion) {
+        finishSim();
+        return;
+      }
+
+      let day = 0;
+      document.getElementById("btn-run-sim").disabled = true;
+      simAnimId = setInterval(() => {
+        day += 2;
+        if (day >= CONFIG.simModel.simDays) {
+          clearInterval(simAnimId);
+          simAnimId = null;
+          document.getElementById("btn-run-sim").disabled = false;
+          finishSim();
+        } else {
+          drawLabCanvas(res, day);
+          document.getElementById("sim-day-display").textContent = `Hari ke-${day} / 42 • Mengamati mikroba...`;
+        }
+      }, 45);
+    }
+
+    function renderLabTable() {
+      const tbody = document.getElementById("lab-table-body");
+      if (!state.m3.trials.length) {
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; color:#64748b;">Belum ada data terekam. Jalankan simulasi lalu klik "Rekam Data ke Tabel".</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = "";
+      state.m3.trials.forEach((tr, idx) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td><strong>#${idx + 1}</strong></td>
+          <td>${formatNumID(tr.brownKg, 1)}</td>
+          <td>${formatNumID(tr.greenKg, 1)}</td>
+          <td>${formatNumID(tr.cnRatio, 1)}:1</td>
+          <td>${tr.moistPct}%</td>
+          <td>${tr.aerFreq}x</td>
+          <td>${formatNumID(tr.peakTemp, 1)}°C</td>
+          <td>${tr.matureDays} hr</td>
+          <td>${formatNumID(tr.finalMassKg, 2)} kg</td>
+          <td>${tr.status}</td>
+          <td><button type="button" class="btn btn-secondary btn-sm" data-del-trial="${idx}" aria-label="Hapus percobaan ${idx + 1}">🗑</button></td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    document.getElementById("lab-table-body").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-del-trial]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.delTrial);
+      state.m3.trials.splice(idx, 1);
+      saveState();
+      renderLabTable();
+      showToast("Data percobaan dihapus.");
+    });
+
+    document.getElementById("btn-run-sim").addEventListener("click", executeLabSimulation);
+    document.getElementById("btn-record-trial").addEventListener("click", () => {
+      if (!simHasRunForCurrentParams || !lastSimResult) return;
+      // Cegah duplikasi identik berturut-turut secara tidak sengaja
+      const dup = state.m3.trials.some((t) =>
+        t.brownKg === lastSimResult.brownKg &&
+        t.moistPct === lastSimResult.moistPct &&
+        t.aerFreq === lastSimResult.aerFreq
+      );
+      if (dup) {
+        showToast("Kombinasi variabel ini sudah ada di tabel. Coba ubah slider lain!");
+        playTone("warn");
+        return;
+      }
+      state.m3.trials.push({
+        brownKg: lastSimResult.brownKg,
+        greenKg: lastSimResult.greenKg,
+        cnRatio: lastSimResult.cnRatio,
+        moistPct: lastSimResult.moistPct,
+        aerFreq: lastSimResult.aerFreq,
+        peakTemp: lastSimResult.peakTemp,
+        matureDays: lastSimResult.matureDays,
+        finalMassKg: lastSimResult.finalMassKg,
+        status: lastSimResult.status,
+        statusLevel: lastSimResult.statusLevel
+      });
+      playTone("ok");
+      showToast(`✅ Percobaan #${state.m3.trials.length} direkam ke tabel!`);
+      saveState();
+      renderLabTable();
+    });
+
+    ["sld-brown", "sld-moist", "sld-aer"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateLabSlidersUI);
+    });
+
+    /* ============================================================================
+     * TAHAP 4: OLAH DATA, GRAFIK OTOMATIS & MATEMATIKA
+     * ============================================================================ */
+    function getBestTrial() {
+      if (!state.m3.trials.length) return { index: 0, trial: runCompostModel(2.5, 55, 3) };
+      let bestIdx = 0;
+      let bestScore = -999;
+      state.m3.trials.forEach((tr, i) => {
+        // Prioritaskan status aerob & waktu tercepat
+        const bonus = tr.statusLevel === "ok" ? 100 : tr.statusLevel === "warn" ? 30 : 0;
+        const sc = bonus - tr.matureDays + tr.peakTemp * 0.3;
+        if (sc > bestScore) {
+          bestScore = sc;
+          bestIdx = i;
+        }
+      });
+      return { index: bestIdx, trial: state.m3.trials[bestIdx] };
+    }
+
+    function renderDataChart() {
+      const canvas = document.getElementById("chart-canvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, W, H);
+
+      const trials = state.m3.trials;
+      if (!trials.length) {
+        ctx.fillStyle = "#64748b";
+        ctx.font = "bold 15px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Belum ada data percobaan di Misi 3.", W / 2, H / 2);
+        return;
+      }
+
+      // Judul & Label Data Simulasi
+      ctx.fillStyle = "#064e3b";
+      ctx.font = "bold 15px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Perbandingan Suhu Puncak (°C) & Lama Matang (Hari) — DATA SIMULASI", W / 2, 26);
+
+      // Legenda
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#059669"; ctx.fillRect(150, 40, 16, 12);
+      ctx.fillStyle = "#0f2922"; ctx.fillText("Suhu Puncak (°C)", 172, 51);
+      ctx.fillStyle = "#0891b2"; ctx.fillRect(340, 40, 16, 12);
+      ctx.fillStyle = "#0f2922"; ctx.fillText("Waktu Matang (Hari)", 362, 51);
+
+      const padL = 60, padR = 30, padT = 72, padB = 64;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxVal = Math.max(90, ...trials.map((t) => Math.max(t.peakTemp, t.matureDays)));
+
+      // Garis grid horizontal
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.fillStyle = "#475569";
+      ctx.font = "11px sans-serif";
+      ctx.textAlign = "right";
+      for (let v = 0; v <= 90; v += 15) {
+        const y = padT + plotH - (v / maxVal) * plotH;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+        ctx.fillText(v, padL - 8, y + 4);
+      }
+
+      // Sumbu utama
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + plotH);
+      ctx.lineTo(W - padR, padT + plotH);
+      ctx.stroke();
+
+      // Batang per percobaan
+      const groupW = plotW / trials.length;
+      const barW = Math.min(34, groupW * 0.3);
+
+      trials.forEach((tr, i) => {
+        const cx = padL + groupW * i + groupW / 2;
+
+        // Batang 1: Suhu Puncak
+        const hTemp = (tr.peakTemp / maxVal) * plotH;
+        const yTemp = padT + plotH - hTemp;
+        ctx.fillStyle = "#059669";
+        ctx.fillRect(cx - barW - 3, yTemp, barW, hTemp);
+        ctx.fillStyle = "#064e3b";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`${formatNumID(tr.peakTemp, 0)}°`, cx - barW / 2 - 3, yTemp - 5);
+
+        // Batang 2: Waktu Matang
+        const hDays = (tr.matureDays / maxVal) * plotH;
+        const yDays = padT + plotH - hDays;
+        ctx.fillStyle = "#0891b2";
+        ctx.fillRect(cx + 3, yDays, barW, hDays);
+        ctx.fillStyle = "#0e7490";
+        ctx.fillText(`${tr.matureDays}h`, cx + barW / 2 + 3, yDays - 5);
+
+        // Label X
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 11px sans-serif";
+        ctx.fillText(`Uji #${i + 1}`, cx, padT + plotH + 18);
+        ctx.font = "10px sans-serif";
+        ctx.fillStyle = "#475569";
+        ctx.fillText(`(${formatNumID(tr.brownKg, 1)}:${formatNumID(tr.greenKg, 1)} | ${tr.moistPct}%)`, cx, padT + plotH + 34);
+      });
+    }
+
+    function prepareMission4() {
+      renderDataChart();
+      const best = getBestTrial();
+      document.getElementById("lbl-best-trial").textContent = `Percobaan #${best.index + 1}`;
+      document.getElementById("m4-best-summary").innerHTML = `
+        <strong>⭐ Data Acuan Percobaan Terbaikmu (#${best.index + 1}):</strong><br />
+        Bahan Cokelat = <strong>${formatNumID(best.trial.brownKg, 1)} kg</strong> |
+        Bahan Hijau = <strong>${formatNumID(best.trial.greenKg, 1)} kg</strong> |
+        Kelembapan = <strong>${best.trial.moistPct}%</strong> |
+        Pengadukan = <strong>${best.trial.aerFreq}x/mgg</strong><br />
+        Hasil: Suhu Puncak = <strong>${formatNumID(best.trial.peakTemp, 1)} °C</strong>,
+        Waktu Matang = <strong>${best.trial.matureDays} hari</strong>,
+        Massa Akhir = <strong>${formatNumID(best.trial.finalMassKg, 2)} kg</strong>
+      `;
+    }
+
+    function gcd(a, b) {
+      return b === 0 ? a : gcd(b, a % b);
+    }
+
+    function checkMission4Math(showMsg = true) {
+      const best = getBestTrial().trial;
+      const rawRasio = document.getElementById("inp-math-rasio").value.trim().replace(/,/g, ".");
+      const rawSusut = document.getElementById("inp-math-susut").value.trim().replace(/,/g, ".").replace(/%/g, "");
+      const rawPetani = document.getElementById("inp-math-petani").value.trim().replace(/,/g, ".");
+
+      let okCount = 0;
+      const notes = [];
+
+      // 1. Cek Rasio Cokelat : Hijau
+      const expectedRatio = best.brownKg / best.greenKg;
+      const b10 = Math.round(best.brownKg * 10);
+      const g10 = Math.round(best.greenKg * 10);
+      const fpb = gcd(b10, g10);
+      const simpB = b10 / fpb;
+      const simpG = g10 / fpb;
+
+      const parts = rawRasio.split(":");
+      if (parts.length === 2 && !isNaN(Number(parts[0])) && !isNaN(Number(parts[1])) && Number(parts[1]) > 0) {
+        const userR = Number(parts[0]) / Number(parts[1]);
+        if (Math.abs(userR - expectedRatio) <= 0.03) {
+          okCount++;
+          if (Number(parts[0]) === simpB && Number(parts[1]) === simpG) {
+            notes.push(`✅ No. 1 Benar (${simpB} : ${simpG}).`);
+          } else {
+            notes.push(`✅ No. 1 Nilainya benar, bentuk paling sederhananya adalah <strong>${simpB} : ${simpG}</strong>.`);
+          }
+        } else {
+          notes.push(`❌ No. 1 Belum tepat. Coba bandingkan ${formatNumID(best.brownKg, 1)} : ${formatNumID(best.greenKg, 1)} lalu sederhanakan menjadi <strong>${simpB} : ${simpG}</strong>.`);
+        }
+      } else {
+        notes.push("❌ No. 1 Format rasio gunakan tanda titik dua, misal 1 : 3.");
+      }
+
+      // 2. Cek Persentase Penyusutan
+      const expectedSusut = ((10.0 - best.finalMassKg) / 10.0) * 100;
+      const userSusut = parseFloat(rawSusut);
+      if (!isNaN(userSusut) && Math.abs(userSusut - expectedSusut) <= 1.5) {
+        okCount++;
+        notes.push(`✅ No. 2 Benar! Penyusutan massa sekitar <strong>${formatNumID(expectedSusut, 1)}%</strong>.`);
+      } else {
+        notes.push(`❌ No. 2 Belum tepat. Hitung ((10,0 − ${formatNumID(best.finalMassKg, 2)}) / 10,0) × 100% = <strong>${formatNumID(expectedSusut, 1)}%</strong>.`);
+      }
+
+      // 3. Cek Tantangan Petani (15 kg sayur hijau, rasio 1:3 -> 5 kg cokelat)
+      const userPetani = parseFloat(rawPetani);
+      if (!isNaN(userPetani) && Math.abs(userPetani - 5) <= 0.2) {
+        okCount++;
+        notes.push("✅ No. 3 Benar! Petani membutuhkan <strong>5 kg</strong> jerami/daun kering.");
+      } else {
+        notes.push("❌ No. 3 Belum tepat. Rasio 1 : 3 untuk 15 kg bahan hijau memerlukan 15 ÷ 3 = <strong>5 kg</strong> bahan cokelat.");
+      }
+
+      state.m4.mathChecked = true;
+      state.m4.mathScore = okCount;
+      saveState();
+
+      if (showMsg) {
+        if (okCount === 3) {
+          playTone("ok");
+          showFeedback("fb-math", "ok", notes.join("<br />"));
+        } else {
+          playTone("warn");
+          showFeedback("fb-math", "warn", notes.join("<br />"));
+        }
+      }
+      return okCount;
+    }
+
+    document.getElementById("btn-check-math").addEventListener("click", () => checkMission4Math(true));
+
+    /* ============================================================================
+     * TAHAP 5: KONFIGURATOR PURWARUPA SVG DINAMIS
+     * ============================================================================ */
+    function updateDesignPreview() {
+      const wadah = document.getElementById("sel-wadah").value;
+      const aerasi = document.getElementById("sel-aerasi").value;
+      const starter = document.getElementById("sel-starter").value;
+
+      state.m5.wadah = wadah;
+      state.m5.aerasi = aerasi;
+      state.m5.starter = starter;
+      saveState();
+
+      const wrap = document.getElementById("design-svg-wrap");
+      const cap = document.getElementById("design-caption");
+      const fb = document.getElementById("fb-design-preview");
+
+      // Bangun SVG sketsa komposter sesuai pilihan siswa
+      let bodyShape = `<rect x="45" y="45" width="110" height="125" rx="10" fill="#059669" stroke="#064e3b" stroke-width="3"/>
+                       <rect x="38" y="34" width="124" height="14" rx="5" fill="#047857"/>
+                       <path d="M155 150 L172 150 L172 158" stroke="#0f172a" stroke-width="4" fill="none"/>`;
+      let wadahLabel = "Ember Cat 25 L + Kran Lindi";
+      if (wadah === "takakura") {
+        bodyShape = `<rect x="45" y="50" width="110" height="115" rx="12" fill="#d97706" stroke="#78350f" stroke-width="3"/>
+                     <rect x="53" y="58" width="94" height="99" rx="6" fill="#fef3c7" stroke="#b45309" stroke-dasharray="4 3"/>`;
+        wadahLabel = "Keranjang Takakura Berpori";
+      } else if (wadah === "biopori") {
+        bodyShape = `<rect x="20" y="62" width="160" height="115" fill="#78350f" opacity="0.25"/>
+                     <rect x="70" y="42" width="60" height="135" fill="#a8a29e" stroke="#44403c" stroke-width="3"/>
+                     <rect x="65" y="36" width="70" height="10" rx="3" fill="#0f766e"/>`;
+        wadahLabel = "Lubang Biopori Lahan Tani";
+      }
+
+      let aerOverlay = "";
+      if (aerasi === "pipa_tengah") {
+        aerOverlay = `<rect x="94" y="25" width="12" height="140" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+                      <circle cx="100" cy="70" r="2.2" fill="#0f172a"/><circle cx="100" cy="100" r="2.2" fill="#0f172a"/><circle cx="100" cy="130" r="2.2" fill="#0f172a"/>
+                      <text x="100" y="192" text-anchor="middle" font-size="11" fill="#065f46" font-weight="bold">O₂ Masuk Lancar (Aerob)</text>`;
+      } else if (aerasi === "lubang_samping") {
+        aerOverlay = `<circle cx="56" cy="80" r="4" fill="#ecfeff"/><circle cx="56" cy="115" r="4" fill="#ecfeff"/>
+                      <circle cx="144" cy="80" r="4" fill="#ecfeff"/><circle cx="144" cy="115" r="4" fill="#ecfeff"/>
+                      <text x="100" y="192" text-anchor="middle" font-size="11" fill="#065f46" font-weight="bold">Lubang Dinding + Aduk Rutin</text>`;
+      } else {
+        aerOverlay = `<line x1="40" y1="30" x2="160" y2="170" stroke="#dc2626" stroke-width="4"/>
+                      <text x="100" y="192" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="bold">⚠ Kedap Udara (Risiko Anaerob)</text>`;
+      }
+
+      wrap.innerHTML = `<svg viewBox="0 0 200 205" width="200" height="205" aria-label="Sketsa desain komposter">${bodyShape}${aerOverlay}</svg>`;
+      cap.textContent = `${wadahLabel} • Starter: ${starter === "kompos_lama" ? "Kompos Matang" : starter === "air_beras" ? "MOL Air Beras" : "EM4"}`;
+
+      if (aerasi === "tertutup_rapat") {
+        fb.className = "feedback-box show err";
+        fb.innerHTML = "⚠️ <strong>Peringatan Detektif Bio:</strong> Wadah tertutup rapat tanpa lubang udara dan pengadukan akan menghambat oksigen (anaerob), menimbulkan bau busuk dan belatung! Pilih sistem yang punya ventilasi.";
+      } else {
+        fb.className = "feedback-box show ok";
+        fb.innerHTML = "✅ Desain purwarupamu sudah mendukung sirkulasi oksigen (pengomposan aerob) dan memanfaatkan alat yang mudah dijangkau warga Balung!";
+      }
+    }
+
+    ["sel-wadah", "sel-aerasi", "sel-starter"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", updateDesignPreview);
+    });
+
+    /* ============================================================================
+     * TAHAP 7: EVALUASI 5 SOAL
+     * ============================================================================ */
+    function renderEvalQuestions() {
+      const wrap = document.getElementById("eval-questions-wrap");
+      wrap.innerHTML = "";
+      CONFIG.evalQuestions.forEach((q, idx) => {
+        const picked = state.m7.answers[q.id];
+        const card = document.createElement("div");
+        card.className = "case-card";
+        card.style.marginBottom = "12px";
+
+        let optsHtml = "";
+        q.options.forEach((opt, oi) => {
+          const isSel = picked === oi;
+          optsHtml += `
+            <label class="choice-option ${isSel ? "selected" : ""}">
+              <input type="radio" name="eval_${q.id}" value="${oi}" ${isSel ? "checked" : ""} />
+              <span>${opt}</span>
+            </label>
+          `;
+        });
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong style="color:#064e3b;">Soal ${idx + 1}</strong>
+            <span class="tag-chip">${q.mapel}</span>
+          </div>
+          <p style="margin:0 0 8px; font-weight:600;">${q.question}</p>
+          <div class="choice-list">${optsHtml}</div>
+          <div class="hint-area">
+            <button type="button" class="btn btn-secondary btn-sm" data-eval-hint="${q.id}">💡 Petunjuk Bertingkat</button>
+          </div>
+          <div class="hint-text" id="eval-hint-${q.id}"></div>
+          <div class="feedback-box" id="eval-fb-${q.id}"></div>
+        `;
+        wrap.appendChild(card);
+      });
+
+      if (state.m7.submitted) showEvalFeedbackOnly();
+    }
+
+    const evalHintLevel = {};
+    document.getElementById("eval-questions-wrap").addEventListener("change", (e) => {
+      if (e.target.type === "radio" && e.target.name.startsWith("eval_")) {
+        const qid = e.target.name.replace("eval_", "");
+        state.m7.answers[qid] = Number(e.target.value);
+        state.m7.submitted = false;
+        saveState();
+        renderEvalQuestions();
+      }
+    });
+
+    document.getElementById("eval-questions-wrap").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-eval-hint]");
+      if (!btn) return;
+      const qid = btn.dataset.evalHint;
+      const q = CONFIG.evalQuestions.find((x) => x.id === qid);
+      evalHintLevel[qid] = evalHintLevel[qid] === 1 ? 2 : 1;
+      const el = document.getElementById(`eval-hint-${qid}`);
+      el.textContent = evalHintLevel[qid] === 1 ? q.hint1 : q.hint2;
+      el.classList.add("show");
+      playTone("pop");
+    });
+
+    function showEvalFeedbackOnly() {
+      let score = 0;
+      CONFIG.evalQuestions.forEach((q) => {
+        const ans = state.m7.answers[q.id];
+        const fb = document.getElementById(`eval-fb-${q.id}`);
+        if (ans === q.correct) {
+          score += 20;
+          fb.className = "feedback-box show ok";
+          fb.innerHTML = `✅ <strong>Benar!</strong> ${q.explanation}`;
+        } else {
+          fb.className = "feedback-box show err";
+          fb.innerHTML = `❌ <strong>Kurang tepat.</strong> Jawaban benar: <strong>${q.options[q.correct]}</strong>.<br /><em>Pembahasan:</em> ${q.explanation}`;
+        }
+      });
+      state.m7.score = score;
+      showFeedback("fb-eval-summary", score >= 60 ? "ok" : "warn",
+        `Skor Evaluasi Detektifmu: <strong>${score} / 100</strong> (${score / 20} dari 5 soal benar).`);
+    }
+
+    document.getElementById("btn-submit-eval").addEventListener("click", () => {
+      const answeredCount = CONFIG.evalQuestions.filter((q) => state.m7.answers[q.id] !== undefined).length;
+      if (answeredCount < CONFIG.evalQuestions.length) {
+        playTone("warn");
+        showFeedback("fb-eval-summary", "warn", `Kamu baru menjawab ${answeredCount} dari 5 soal. Lengkapi semua soal dahulu ya!`);
+        return;
+      }
+      state.m7.submitted = true;
+      showEvalFeedbackOnly();
+      state.points += Math.round(state.m7.score / 2);
+      playTone(state.m7.score >= 60 ? "ok" : "warn");
+      saveState();
+      updateHUD();
+    });
+
+    /* ============================================================================
+     * VALIDASI SETIAP TAHAP & NAVIGASI NEXT / PREV
+     * ============================================================================ */
+    function syncInputsToState() {
+      state.student.nama = document.getElementById("inp-nama").value.trim();
+      state.student.kelas = document.getElementById("inp-kelas").value;
+      state.student.absen = document.getElementById("inp-absen").value.trim();
+
+      const m1Rad = document.querySelector('input[name="m1_masalah"]:checked');
+      if (m1Rad) state.m1.masalahPilihan = m1Rad.value;
+      state.m1.pertanyaan = document.getElementById("inp-pertanyaan").value.trim();
+      state.m1.hipotesis = document.getElementById("inp-hipotesis").value.trim();
+
+      state.m3.varBebas = document.getElementById("inp-var-bebas").value;
+      state.m3.varTerikat = document.getElementById("inp-var-terikat").value;
+      state.m3.varKontrol = document.getElementById("inp-var-kontrol").value.trim();
+      state.m3.catatanLab = document.getElementById("inp-catatan-lab").value.trim();
+
+      state.m4.mathRasio = document.getElementById("inp-math-rasio").value.trim();
+      state.m4.mathSusut = document.getElementById("inp-math-susut").value.trim();
+      state.m4.mathPetani = document.getElementById("inp-math-petani").value.trim();
+      state.m4.interpretasi = document.getElementById("inp-interpretasi").value.trim();
+
+      state.m5.namaDesain = document.getElementById("inp-desain-nama").value.trim();
+      state.m5.wadah = document.getElementById("sel-wadah").value;
+      state.m5.aerasi = document.getElementById("sel-aerasi").value;
+      state.m5.starter = document.getElementById("sel-starter").value;
+      state.m5.alasan = document.getElementById("inp-desain-alasan").value.trim();
+      state.m5.prediksi = document.getElementById("inp-desain-prediksi").value.trim();
+      state.m5.prosedur = document.getElementById("inp-desain-prosedur").value.trim();
+
+      state.m6.kesimpulan = document.getElementById("inp-kesimpulan").value.trim();
+      state.m6.kaitanLokal = document.getElementById("inp-kaitan-lokal").value.trim();
+      const refRad = document.querySelector('input[name="m6_ref"]:checked');
+      if (refRad) state.m6.refRating = refRad.value;
+      state.m6.refTeks = document.getElementById("inp-refleksi-teks").value.trim();
+
+      saveState();
+      updateHUD();
+    }
+
+    function restoreInputsFromState() {
+      document.getElementById("inp-nama").value = state.student.nama;
+      document.getElementById("inp-kelas").value = state.student.kelas;
+      document.getElementById("inp-absen").value = state.student.absen;
+      document.getElementById("inp-tanggal").value = state.student.tanggal;
+
+      if (state.m1.masalahPilihan) {
+        const el = document.querySelector(`input[name="m1_masalah"][value="${state.m1.masalahPilihan}"]`);
+        if (el) el.checked = true;
+      }
+      document.getElementById("inp-pertanyaan").value = state.m1.pertanyaan;
+      document.getElementById("inp-hipotesis").value = state.m1.hipotesis;
+
+      document.getElementById("sld-brown").value = state.m3.brownKg;
+      document.getElementById("sld-moist").value = state.m3.moistPct;
+      document.getElementById("sld-aer").value = state.m3.aerFreq;
+      document.getElementById("inp-var-bebas").value = state.m3.varBebas;
+      document.getElementById("inp-var-terikat").value = state.m3.varTerikat;
+      document.getElementById("inp-var-kontrol").value = state.m3.varKontrol;
+      document.getElementById("inp-catatan-lab").value = state.m3.catatanLab;
+
+      document.getElementById("inp-math-rasio").value = state.m4.mathRasio;
+      document.getElementById("inp-math-susut").value = state.m4.mathSusut;
+      document.getElementById("inp-math-petani").value = state.m4.mathPetani;
+      document.getElementById("inp-interpretasi").value = state.m4.interpretasi;
+
+      document.getElementById("inp-desain-nama").value = state.m5.namaDesain;
+      document.getElementById("sel-wadah").value = state.m5.wadah;
+      document.getElementById("sel-aerasi").value = state.m5.aerasi;
+      document.getElementById("sel-starter").value = state.m5.starter;
+      document.getElementById("inp-desain-alasan").value = state.m5.alasan;
+      document.getElementById("inp-desain-prediksi").value = state.m5.prediksi;
+      document.getElementById("inp-desain-prosedur").value = state.m5.prosedur;
+
+      document.getElementById("inp-kesimpulan").value = state.m6.kesimpulan;
+      document.getElementById("inp-kaitan-lokal").value = state.m6.kaitanLokal;
+      if (state.m6.refRating) {
+        const el = document.querySelector(`input[name="m6_ref"][value="${state.m6.refRating}"]`);
+        if (el) el.checked = true;
+      }
+      document.getElementById("inp-refleksi-teks").value = state.m6.refTeks;
+    }
+
+    function validateStage(id) {
+      syncInputsToState();
+      const missing = [];
+
+      if (id === 0) {
+        if (state.student.nama.length < 2) missing.push("Nama lengkap siswa (minimal 2 huruf)");
+        if (!state.student.kelas) missing.push("Pilih kelas VII");
+        if (!state.student.absen || Number(state.student.absen) < 1) missing.push("Nomor absen yang valid");
+      } else if (id === 1) {
+        if (state.m1.masalahPilihan !== "A") missing.push("Pilih dan periksa jawaban analisis masalah (No. 1) hingga tepat");
+        if (state.m1.pertanyaan.length < 10) missing.push("Pertanyaan penyelidikan ilmiah (minimal 10 karakter)");
+        if (state.m1.hipotesis.length < 10) missing.push("Dugaan awal / hipotesis (minimal 10 karakter)");
+      } else if (id === 2) {
+        if (!state.m2.sortCheckedCorrect) missing.push("Selesaikan dan periksa Aktivitas 2A (Pemilahan 6 sampah) sampai benar semua");
+        if (!state.m2.algoCheckedCorrect) missing.push("Susun dan cek Aktivitas 2B (Urutan algoritma kompos) sampai benar");
+      } else if (id === 3) {
+        if (state.m3.trials.length < 3) missing.push(`Rekam minimal 3 percobaan berbeda ke tabel (saat ini baru ${state.m3.trials.length})`);
+        if (!state.m3.varBebas) missing.push("Pilih Variabel Bebas");
+        if (!state.m3.varTerikat) missing.push("Pilih Variabel Terikat");
+        if (state.m3.varKontrol.length < 6) missing.push("Isi Variabel Kontrol");
+        if (state.m3.catatanLab.length < 10) missing.push("Isi Catatan Pengamatan Lab (minimal 10 karakter)");
+      } else if (id === 4) {
+        if (!state.m4.mathRasio || !state.m4.mathSusut || !state.m4.mathPetani) missing.push("Lengkapi seluruh 3 jawaban hitungan Matematika");
+        if (state.m4.interpretasi.length < 10) missing.push("Isi Interpretasi Pola Grafik (minimal 10 karakter)");
+      } else if (id === 5) {
+        if (state.m5.namaDesain.length < 3) missing.push("Nama komposter rancanganmu");
+        if (state.m5.aerasi === "tertutup_rapat") missing.push("Perbaiki pilihan sistem aerasi (jangan tertutup rapat tanpa oksigen!)");
+        if (state.m5.alasan.length < 10) missing.push("Alasan ilmiah pemilihan desain");
+        if (state.m5.prediksi.length < 10) missing.push("Prediksi hasil kompos");
+        if (state.m5.prosedur.length < 12) missing.push("Teks prosedur langkah penggunaan");
+      } else if (id === 6) {
+        if (state.m6.kesimpulan.length < 12) missing.push("Kesimpulan terhadap hipotesis");
+        if (state.m6.kaitanLokal.length < 10) missing.push("Kaitan dengan petani & pedagang di Balung");
+        if (!state.m6.refRating) missing.push("Pilih tingkat kesiapan refleksi diri");
+        if (state.m6.refTeks.length < 8) missing.push("Tuliskan hal menarik/menantang pada refleksi");
+      } else if (id === 7) {
+        if (!state.m7.submitted) missing.push('Klik tombol "Nilai Jawaban Evaluasi" setelah menjawab semua 5 soal');
+      }
+
+      return missing;
+    }
+
+    document.getElementById("btn-m1-check").addEventListener("click", () => {
+      syncInputsToState();
+      const val = state.m1.masalahPilihan;
+      if (!val) {
+        showFeedback("fb-m1-quiz", "warn", "Pilih salah satu opsi A, B, atau C terlebih dahulu!");
+        playTone("warn");
+        return;
+      }
+      if (val === "A") {
+        state.m1.masalahCheckedCorrect = true;
+        showFeedback("fb-m1-quiz", "ok", "✅ Tepat! Sayuran basah yang ditutup rapat mengalami pembusukan <em>anaerob</em> (tanpa oksigen) sehingga menghasilkan gas berbau menyengat dan cairan lindi.");
+        playTone("ok");
+      } else {
+        state.m1.masalahCheckedCorrect = false;
+        showFeedback("fb-m1-quiz", "err", "❌ Belum tepat. Sayuran yang sudah dipanen tidak perlu berfotosintesis untuk diurai—bakteri justru sangat aktif, namun butuh udara (oksigen). Coba lagi!");
+        playTone("warn");
+      }
+      saveState();
+    });
+
+    document.querySelectorAll("[data-next]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cur = Number(btn.dataset.next);
+        const missing = validateStage(cur);
+        if (missing.length > 0) {
+          playTone("warn");
+          showFeedback(`fb-${cur}`, "err",
+            `<strong>Mohon lengkapi bagian wajib berikut sebelum lanjut:</strong><ul style="margin:5px 0 0 18px;padding:0;">${missing.map((m) => `<li>${m}</li>`).join("")}</ul>`
+          );
+          return;
+        }
+        hideFeedback(`fb-${cur}`);
+        if (cur === 4) checkMission4Math(false);
+        awardBadge(cur, 20);
+        if (cur + 1 > state.maxUnlocked) state.maxUnlocked = cur + 1;
+        if (cur === 7) awardBadge(8, 30); // Lencana selesai saat masuk rekap akhir
+        goToStage(cur + 1);
+      });
+    });
+
+    document.querySelectorAll("[data-prev]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        syncInputsToState();
+        goToStage(Number(btn.dataset.prev) - 1);
+      });
+    });
+
+    /* Tab Misi 2 */
+    document.querySelectorAll(".tab-btn").forEach((tb) => {
+      tb.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        tb.classList.add("active");
+        tb.setAttribute("aria-selected", "true");
+        document.getElementById(`tab-${tb.dataset.tab}`).classList.add("active");
+        playTone("pop");
+      });
+    });
+
+    /* Auto-save saat mengetik */
+    document.getElementById("mission-main").addEventListener("input", () => {
+      syncInputsToState();
+    });
+
+    /* ============================================================================
+     * TAHAP 8: REKAPITULASI & EKSPOR PDF (jsPDF + AutoTable)
+     * ============================================================================ */
+    function getLevelName(pct) {
+      if (pct >= 90) return "Profesor Detektif Sains";
+      if (pct >= 70) return "Spesialis Bio-Kompos";
+      if (pct >= 40) return "Analis Ekologi";
+      return "Detektif Magang";
+    }
+
+    function getAllReadinessIssues() {
+      const issues = [];
+      for (let i = 0; i <= 7; i++) {
+        const miss = validateStage(i);
+        if (miss.length > 0) issues.push({ stage: i, label: CONFIG.stages[i].short, items: miss });
+      }
+      return issues;
+    }
+
+    function renderFinalSummary() {
+      const pct = Math.round((state.badgesEarned.length / 8) * 100);
+      const level = getLevelName(pct);
+      document.getElementById("final-summary-card").innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center;">
+          <div>
+            <div style="font-size:0.85rem; color:#047857; font-weight:800;">IDENTITAS DETEKTIF</div>
+            <div style="font-size:1.12rem; font-weight:800; color:#064e3b;">${state.student.nama || "-"} • Kelas ${state.student.kelas || "-"} • Absen ${state.student.absen || "-"}</div>
+            <div style="font-size:0.86rem; color:#335c50;">${CONFIG.school} • Tanggal: ${state.student.tanggal}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.82rem; font-weight:800; color:#0e7490;">PERINGKAT AKHIR</div>
+            <div style="font-size:1.15rem; font-weight:800; color:#064e3b;">${level}</div>
+            <div style="font-size:0.88rem;">Skor Evaluasi: <strong>${state.m7.score}/100</strong> • Total Poin: <strong>${state.points}</strong></div>
+          </div>
+        </div>
+      `;
+
+      // Render grid lencana
+      const bg = document.getElementById("badge-grid");
+      bg.innerHTML = "";
+      CONFIG.stages.slice(0, 8).forEach((st) => {
+        // Gabungkan badge 0..7 atau tampilkan 8 tahap utama
+        const earned = state.badgesEarned.includes(st.id);
+        const div = document.createElement("div");
+        div.className = "badge-item" + (earned ? " earned" : "");
+        div.innerHTML = `<span class="badge-icon">${st.icon}</span><div class="badge-title">${st.badge}</div><div style="font-size:0.74rem; color:#475569;">${earned ? "Tercapai ✓" : "Belum"}</div>`;
+        bg.appendChild(div);
+      });
+
+      const issues = getAllReadinessIssues();
+      const box = document.getElementById("pdf-readiness-box");
+      const btnPdf = document.getElementById("btn-download-pdf");
+      if (issues.length === 0) {
+        box.className = "feedback-box show ok";
+        box.innerHTML = "✅ <strong>Seluruh misi wajib (Tahap 0–7) telah lengkap!</strong> Kamu siap mengunduh Laporan PDF LKPD.";
+        btnPdf.disabled = false;
+      } else {
+        box.className = "feedback-box show warn";
+        box.innerHTML = `⚠️ <strong>Masih ada bagian yang perlu dilengkapi sebelum ekspor PDF:</strong><ul style="margin:6px 0 0 18px;padding:0;">` +
+          issues.map((iss) => `<li><strong>${iss.label}:</strong> ${iss.items.join("; ")}</li>`).join("") + `</ul>`;
+        btnPdf.disabled = true;
+      }
+    }
+
+    // Bersihkan karakter non-Latin-1 (emoji, subskrip, panah) agar font Helvetica jsPDF rapi tanpa karakter rusak
+    function sanitizePDF(str) {
+      if (str === null || str === undefined) return "-";
+      return String(str)
+        .replace(/₀/g, "0").replace(/₁/g, "1").replace(/₂/g, "2").replace(/₃/g, "3").replace(/₄/g, "4")
+        .replace(/→/g, "->").replace(/←/g, "<-").replace(/±/g, "+/-").replace(/≤/g, "<=").replace(/≥/g, ">=")
+        .replace(/–|—/g, "-").replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+        .replace(/[^\x20-\x7E\xA0-\xFF\n]/g, "")
+        .trim() || "-";
+    }
+
+    document.getElementById("btn-download-pdf").addEventListener("click", () => {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert("Library jsPDF belum termuat (periksa koneksi internet saat memuat halaman). Kamu dapat menggunakan tombol 'Cetak Halaman' lalu pilih Save as PDF.");
+        return;
+      }
+
+      // Pastikan grafik Misi 4 tergambar segar sebelum diambil ke PDF
+      renderDataChart();
+      const chartCanvas = document.getElementById("chart-canvas");
+      const chartDataUrl = chartCanvas.toDataURL("image/png", 1.0);
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const pageW = doc.internal.pageSize.getWidth();
+      const pageH = doc.internal.pageSize.getHeight();
+      const margin = 15;
+      const contentW = pageW - margin * 2;
+      let y = 16;
+
+      function ensureSpace(needH) {
+        if (y + needH > pageH - 16) {
+          doc.addPage();
+          y = 16;
+        }
+      }
+
+      function addSectionTitle(title) {
+        ensureSpace(12);
+        doc.setFillColor(209, 250, 229);
+        doc.rect(margin, y, contentW, 7.5, "F");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10.5);
+        doc.setTextColor(6, 78, 59);
+        doc.text(sanitizePDF(title), margin + 2.5, y + 5.2);
+        y += 10.5;
+        doc.setTextColor(15, 41, 34);
+      }
+
+      function addQA(label, value) {
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        const lLines = doc.splitTextToSize(sanitizePDF(label), contentW);
+        ensureSpace(lLines.length * 4.5 + 8);
+        doc.text(lLines, margin, y);
+        y += lLines.length * 4.5 + 1;
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9.5);
+        const vLines = doc.splitTextToSize(sanitizePDF(value), contentW - 3);
+        ensureSpace(vLines.length * 4.5 + 3);
+        doc.text(vLines, margin + 2, y);
+        y += vLines.length * 4.5 + 3.5;
+      }
+
+      // HEADER DOKUMEN PDF
+      doc.setFillColor(6, 78, 59);
+      doc.rect(0, 0, pageW, 28, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13.5);
+      doc.text("LAPORAN LKPD LAB MAYA STEM: PENGOLAHAN SAMPAH", margin, 11);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+      doc.text(sanitizePDF(`${CONFIG.school} | ${CONFIG.gradePhase} | ${CONFIG.subject}`), margin, 18);
+      doc.text(sanitizePDF(`Dicetak: ${getTodayID()} | Detektif Bio Virtual Lab`), margin, 24);
+      y = 35;
+
+      // IDENTITAS & TUJUAN
+      doc.setTextColor(15, 41, 34);
+      addSectionTitle("A. IDENTITAS SISWA & TUJUAN PEMBELAJARAN");
+      addQA("Identitas Siswa:",
+        `Nama: ${state.student.nama} | Kelas: ${state.student.kelas} | No. Absen: ${state.student.absen} | Tanggal Misi: ${state.student.tanggal}`
+      );
+      addQA("Tujuan Pembelajaran:", CONFIG.objectives.map((o, i) => `${i + 1}. ${o}`).join("\n"));
+
+      // MISI 1
+      addSectionTitle("B. MISI 1 - IDENTIFIKASI MASALAH & HIPOTESIS");
+      addQA("Analisis Penyebab Bau Tumpukan Sayur Tertutup:",
+        state.m1.masalahPilihan === "A" ? "Pilihan A (Pembusukan anaerob karena kekurangan O2 dan kelebihan air) [Benar]" : state.m1.masalahPilihan
+      );
+      addQA("Pertanyaan Penyelidikan Siswa:", state.m1.pertanyaan);
+      addQA("Dugaan Awal (Hipotesis):", state.m1.hipotesis);
+
+      // MISI 2
+      addSectionTitle("C. MISI 2 - PEMILAHAN SAMPAH & ALGORITMA PENGOMPOSAN");
+      const sortSummary = CONFIG.sortingItems.map((it) => `- ${it.label} => Kategori: ${(state.m2.sorting[it.id] || "-").toUpperCase()}`).join("\n");
+      addQA("Hasil Pemilahan 6 Jenis Sampah:", sortSummary);
+      const algoSummary = state.m2.algoOrder.map((id, i) => `${i + 1}. ${CONFIG.algoStepsCorrect.find((x) => x.id === id).text}`).join("\n");
+      addQA("Urutan Algoritma Pengomposan:", algoSummary);
+
+      // MISI 3
+      addSectionTitle("D. MISI 3 - DATA EKSPERIMEN LAB MAYA (DATA SIMULASI)");
+      addQA("Identifikasi Variabel:",
+        `Variabel Bebas: ${state.m3.varBebas}\nVariabel Terikat: ${state.m3.varTerikat}\nVariabel Kontrol: ${state.m3.varKontrol}`
+      );
+
+      const tableRows = state.m3.trials.map((tr, i) => [
+        `#${i + 1}`,
+        `${formatNumID(tr.brownKg, 1)} kg`,
+        `${formatNumID(tr.greenKg, 1)} kg`,
+        `${formatNumID(tr.cnRatio, 1)}:1`,
+        `${tr.moistPct}%`,
+        `${tr.aerFreq}x/mgg`,
+        `${formatNumID(tr.peakTemp, 1)} °C`,
+        `${tr.matureDays} hr`,
+        `${formatNumID(tr.finalMassKg, 2)} kg`,
+        sanitizePDF(tr.status)
+      ]);
+
+      ensureSpace(35);
+      if (typeof doc.autoTable === "function") {
+        doc.autoTable({
+          startY: y,
+          head: [["Uji", "Cokelat", "Hijau", "C:N", "Air", "Aduk", "T Puncak", "Matang", "Massa Akhir", "Status (DATA SIMULASI)"]],
+          body: tableRows,
+          margin: { left: margin, right: margin },
+          styles: { fontSize: 7.8, cellPadding: 2, overflow: "linebreak" },
+          headStyles: { fillColor: [6, 78, 59], textColor: 255, fontStyle: "bold" },
+          alternateRowStyles: { fillColor: [240, 253, 244] }
+        });
+        y = doc.lastAutoTable.finalY + 6;
+      } else {
+        tableRows.forEach((r) => addQA(`Percobaan ${r[0]}:`, r.slice(1).join(" | ")));
+      }
+      addQA("Catatan Pengamatan Lab Maya:", state.m3.catatanLab);
+
+      // MISI 4: GRAFIK & HITUNGAN
+      addSectionTitle("E. MISI 4 - OLAH DATA GRAFIK & PERHITUNGAN MATEMATIKA");
+      ensureSpace(72);
+      const imgW = contentW;
+      const imgH = imgW * (340 / 680) * 0.78;
+      doc.addImage(chartDataUrl, "PNG", margin, y, imgW, imgH);
+      y += imgH + 5;
+
+      addQA("1. Perbandingan Sederhana Bahan Cokelat : Hijau:", state.m4.mathRasio);
+      addQA("2. Persentase Penyusutan Massa (%):", `${state.m4.mathSusut}%`);
+      addQA("3. Kebutuhan Bahan Cokelat untuk 15 kg Sayur (1:3):", `${state.m4.mathPetani} kg`);
+      addQA("4. Interpretasi Pola Grafik:", state.m4.interpretasi);
+
+      // MISI 5
+      addSectionTitle("F. MISI 5 - RANCANGAN KOMPOSTER SEDERHANA & TEKS PROSEDUR");
+      addQA("Nama & Spesifikasi Purwarupa:",
+        `Nama: ${state.m5.namaDesain} | Wadah: ${state.m5.wadah} | Aerasi: ${state.m5.aerasi} | Starter: ${state.m5.starter}`
+      );
+      addQA("Alasan Ilmiah Desain:", state.m5.alasan);
+      addQA("Prediksi Hasil & Ciri Kompos Matang:", state.m5.prediksi);
+      addQA("Teks Prosedur Langkah Penggunaan:", state.m5.prosedur);
+
+      // MISI 6 & 7
+      addSectionTitle("G. MISI 6 & 7 - KESIMPULAN, REFLEKSI & EVALUASI");
+      addQA("Kesimpulan Terhadap Hipotesis:", state.m6.kesimpulan);
+      addQA("Kaitan dengan Masyarakat Petani & Pedagang:", state.m6.kaitanLokal);
+      addQA("Refleksi Diri Siswa:", `${state.m6.refRating}\nCatatan: ${state.m6.refTeks}`);
+
+      const pct = Math.round((state.badgesEarned.length / 8) * 100);
+      const badgesText = state.badgesEarned.map((bid) => CONFIG.stages[bid]?.badge).filter(Boolean).join(", ");
+      addQA("Skor Evaluasi & Capaian Lencana:",
+        `Skor Evaluasi: ${state.m7.score}/100 | Total Poin: ${state.points} | Peringkat: ${getLevelName(pct)}\nLencana Diraih: ${badgesText}`
+      );
+
+      // Catatan Kaki Rujukan
+      ensureSpace(16);
+      doc.setFont("helvetica", "italic");
+      doc.setFontSize(8);
+      doc.setTextColor(71, 85, 105);
+      const refText = "Catatan: Tabel & grafik eksperimen di atas merupakan DATA SIMULASI model edukasi SMP berdasarkan prinsip pengomposan aerobik (Buku Teks IPA SMP Kelas VII Kurikulum Merdeka & SNI 19-7030-2004).";
+      doc.text(doc.splitTextToSize(sanitizePDF(refText), contentW), margin, y);
+
+      const safeName = sanitizePDF(state.student.nama || "Siswa").replace(/[^a-zA-Z0-9_-]/g, "_");
+      doc.save(`LKPD_Pengolahan_Sampah_${safeName}.pdf`);
+      playTone("ok");
+      showToast("📄 PDF Laporan LKPD berhasil diunduh!");
+    });
+
+    /* ============================================================================
+     * KONTROL HUD: FONT SCALE, SUARA, RESET
+     * ============================================================================ */
+    document.getElementById("btn-font-inc").addEventListener("click", () => {
+      state.fontScale = Math.min(1.25, Number((state.fontScale + 0.08).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", state.fontScale);
+      saveState();
+    });
+
+    document.getElementById("btn-font-dec").addEventListener("click", () => {
+      state.fontScale = Math.max(0.86, Number((state.fontScale - 0.08).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", state.fontScale);
+      saveState();
+    });
+
+    document.getElementById("btn-sound").addEventListener("click", () => {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      updateHUD();
+      if (state.soundEnabled) playTone("pop");
+    });
+
+    document.getElementById("btn-reset-open").addEventListener("click", () => {
+      document.getElementById("modal-reset").classList.add("open");
+    });
+
+    document.getElementById("btn-reset-cancel").addEventListener("click", () => {
+      document.getElementById("modal-reset").classList.remove("open");
+    });
+
+    document.getElementById("btn-reset-confirm").addEventListener("click", () => {
+      try { localStorage.removeItem(CONFIG.storageKey); } catch (e) {}
+      state = cloneDefault();
+      state.student.tanggal = getTodayID();
+      document.getElementById("modal-reset").classList.remove("open");
+      initApp();
+      showToast("Semua data telah direset. Selamat memulai misi baru!");
+    });
+
+    /* ============================================================================
+     * INISIALISASI APLIKASI
+     * ============================================================================ */
+    function initApp() {
+      document.documentElement.style.setProperty("--font-scale", state.fontScale || 1);
+      restoreInputsFromState();
+      renderSortingActivity();
+      renderAlgoActivity();
+      renderLabTable();
+      renderEvalQuestions();
+      updateLabSlidersUI();
+      updateDesignPreview();
+      updateHUD();
+      goToStage(state.currentStage || 0);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
+```
+
+---
+
+### 3. Hasil Checklist Kualitas (Pemeriksaan Mandiri)
+
+* [x] **Konsep dan rumus benar untuk jenjang SMP (Kelas VII / Fase D):**
+  * Menggunakan prinsip respirasi aerobik/anaerobik, rasio C:N awal berbasis neraca massa nyata bahan hijau & bahan cokelat, fase suhu mesofilik–termofilik ($45\text{--}60^\circ\text{C}$) yang melandai saat pematangan, serta Hukum Kekekalan Massa (penyusutan berasal dari $\text{CO}_2$ dan $\text{H}_2\text{O}$ yang menguap).
+* [x] **Arah perubahan simulasi masuk akal, satuan konsisten, rentang realistis:**
+  * Variabel bebas dibatasi realistis ($m_C: 0{,}5\text{--}7{,}0\text{ kg}$ dari total $10{,}0\text{ kg}$; kelembapan $25\text{--}80\%$; pengadukan $0\text{--}7\text{ kali/mgg}$). Satuan (`kg`, `%`, `kali/mgg`, `°C`, `hari`) tampil konsisten di seluruh slider, kanvas, tabel, grafik, dan PDF. Terlalu basah/tanpa aduk menghasilkan kondisi anaerob berbau, terlalu kering memperlambat proses, dan kombinasi seimbang menghasilkan suhu puncak $\sim 58^\circ\text{C}$ serta matang $\sim 24\text{ hari}$.
+* [x] **Asumsi dan keterbatasan simulasi ditampilkan:**
+  * Kotak peringatan kuning ("Asumsi & Keterbatasan Simulasi") terlihat jelas di Misi 3, dan seluruh tampilan data lab & grafik berlabel **`DATA SIMULASI`**.
+* [x] **Setiap tahap punya isian yang terkait tujuan pembelajaran:**
+  * Tahap 0–8 seluruhnya memiliki isian wajib tervalidasi yang langsung memetakan TP 1 (klasifikasi & algoritma), TP 2 (eksperimen rasio, kelembapan, aerasi + matematika rasio & penyusutan), dan TP 3 (rancangan purwarupa komposter & teks prosedur).
+* [x] **Bahasa sesuai usia dan bebas miskonsepsi:**
+  * Istilah ilmiah (*aerob*, *anaerob*, *termofilik*, *rasio C:N*, *bioaktivator*) dijelaskan secara ramah anak SMP dan miskonsepsi umum diluruskan di materi, umpan balik desain (peringatan wadah kedap udara), maupun pembahasan evaluasi.
+* [x] **Semua isian tersimpan dan muncul lengkap di PDF:**
+  * Seluruh input disimpan otomatis ke objek `state` dan `localStorage` (`try/catch`), serta diekspor lengkap ke PDF melalui `jsPDF` + `jsPDF-AutoTable` termasuk gambar grafik kanvas Misi 4 dan fungsi pembersih karakter (`sanitizePDF`) agar teks bahasa Indonesia tercetak rapi tanpa simbol rusak.
+* [x] **Tampilan nyaman di layar HP kecil:**
+  * Menggunakan tata letak *mobile-first* (`grid`, `flex-wrap`, `overflow-x: auto` pada tabel & stepper), tombol besar (`min-height: 44–46px`), tombol pengubah ukuran huruf (`A-`/`A+`), dan mematuhi `prefers-reduced-motion`.
+* *Catatan Keterbatasan:* Tombol **Unduh PDF** membutuhkan akses internet saat halaman pertama kali dimuat untuk mengambil pustaka `jsPDF` dari CDN `cdnjs.cloudflare.com`. Sebagai cadangan apabila siswa sepenuhnya luring (*offline*) saat mencetak, tersedia tombol **"Cetak Halaman (Cadangan Offline)"** dengan CSS `@media print`.
+
+---
+
+### 4. Panduan Singkat Guru
+
+1. **Cara Menjalankan & Membagikan ke Siswa:**
+   * Simpan kode di atas sebagai satu file berakhiran `.html` (misal: `LabMaya_Kompos_SMPN3Balung.html`).
+   * **Pembagian luring/kelas:** Salin file tersebut ke komputer/Chromebook lab atau bagikan langsung melalui grup WhatsApp / Google Classroom. Siswa cukup mengetuk file untuk membukanya di Chrome/Edge/browser HP. *(Pastikan ada koneksi internet singkat saat membuka halaman agar pustaka PDF CDN termuat, setelah itu pengerjaan dapat berjalan ringan).*
+2. **Cara Mengganti Teks, Soal, dan Parameter Simulasi:**
+   * Buka file `.html` menggunakan Notepad++, VS Code, atau editor teks apa pun.
+   * Cari bagian bertanda `const CONFIG = { ... };` di awal blok `<script>`:
+     * Ubah nama sekolah/kelas/durasi pada properti `school`, `gradePhase`, `duration`.
+     * Tambah/edit daftar kelas VII di elemen `<select id="inp-kelas">` (jika rombel lebih atau kurang dari VII-H).
+     * Ubah soal pemilahan (`sortingItems`), urutan algoritma (`algoStepsCorrect`), atau 5 soal evaluasi beserta kunci & pembahasannya (`evalQuestions`).
+     * Ubah konstanta model simulasi (total massa awal, suhu lingkungan, rentang optimal C:N/kelembapan/aerasi) di dalam `CONFIG.simModel`.
+3. **Alur Penggunaan di Kelas (4 JP):**
+   * **JP 1:** Siswa mengisi identitas, menyelesaikan Misi 1 (studi kasus pedagang/petani) dan Misi 2 (materi, pemilahan, algoritma).
+   * **JP 2:** Siswa bereksperimen di Lab Maya (Misi 3) secara berpasangan/individu minimal 3 variasi percobaan dan mengisi Misi 4 (Olah Data Matematika).
+   * **JP 3–4:** Siswa merancang komposter sederhana (Misi 5), menyimpulkan & refleksi (Misi 6), mengerjakan Evaluasi (Misi 7), mengunduh file `LKPD_Pengolahan_Sampah_[NamaSiswa].pdf` (Misi 8), lalu mempresentasikan rancangan komposternya untuk dipraktikkan nyata di sekolah.
+Citations
+
+https://github.com/rizkyalfito/e-perpus(MIT)
+6m28s
+Google AI models may make mistakes, so double-check outputs.
+Use Arrow Up and Arrow Down to select a turn, Enter to jump to it, and Escape to return to the chat.
+Start typing a prompt to see what our models can do
+
+
+Grounding with Google Search
+
+
+
+
+
+
+Response ready.

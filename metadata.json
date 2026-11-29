@@ -1,0 +1,6 @@
+{
+  "name": "Lab Kompos",
+  "description": "Lab Maya STEM Pengolahan Sampah untuk SMPN 3 Balung Kelas VII (IPA, Matematika, Bahasa Indonesia, Informatika) dengan simulasi komposter 42 hari dan ekspor LKPD PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

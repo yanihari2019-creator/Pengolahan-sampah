@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer Bio-Tech Ring inside 66dp safe zone (21..87) -->
+    <path
+        android:pathData="M54,23 A31,31 0 1,1 53.99,23 Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#34D399"
+        android:strokeWidth="2.8" />
+    <!-- Lab Flask Silhouette -->
+    <path
+        android:pathData="M45,32 L63,32 L63,37 L59,37 L59,48 L71,68 C73,71.5 70.5,76 66.5,76 L41.5,76 C37.5,76 35,71.5 37,68 L49,48 L49,37 L45,37 Z"
+        android:fillColor="#ECFDF5" />
+    <!-- Compost Bio-Liquid Fill inside Flask -->
+    <path
+        android:pathData="M43,60 L65,60 L69,67.5 C70.2,69.8 68.5,73 65.8,73 L42.2,73 C39.5,73 37.8,69.8 39,67.5 Z"
+        android:fillColor="#10B981" />
+    <!-- Sprout Leaf Accent -->
+    <path
+        android:pathData="M54,57 C54,47 64,42 72,44 C71,54 63,60 54,57 Z"
+        android:fillColor="#22D3EE" />
+    <path
+        android:pathData="M54,57 C54,50 47,46 41,48 C42,55 48,59 54,57 Z"
+        android:fillColor="#34D399" />
+    <!-- Microbe Bubbles -->
+    <path
+        android:pathData="M48,66 A2.2,2.2 0 1,1 47.99,66 Z"
+        android:fillColor="#ECFDF5" />
+    <path
+        android:pathData="M58,68 A1.8,1.8 0 1,1 57.99,68 Z"
+        android:fillColor="#A7F3D0" />
+</vector>
